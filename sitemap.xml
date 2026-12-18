@@ -2,4 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://biostathelper.github.io/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://biostathelper.github.io/sample-size-calculator/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/amos-model-probably-unidentified/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/amos-not-positive-definite/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/amos-cfi-rmsea/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/amos-missing-data-means-intercepts/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/amos-ellipse-rectangle/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/spss-p-value-000/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/spss-levene-test-which-row/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/spss-expected-count-less-than-5/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/spss-negative-cronbach-alpha/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://biostathelper.github.io/help/spss-logistic-regression-final-solution/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

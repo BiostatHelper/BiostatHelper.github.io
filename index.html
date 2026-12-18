@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiostatHelper | Free statistics help, tools and cheat sheets for students and researchers</title>
+<meta name="description" content="I teach biostatistics at a university. Free sample size calculator, R scripts, APA results templates and statistics cheat sheets for thesis students and researchers.">
+<link rel="canonical" href="https://biostathelper.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BiostatHelper">
+<meta property="og:title" content="BiostatHelper | Free statistics help for students and researchers">
+<meta property="og:description" content="Free sample size calculator, R scripts, APA results templates and cheat sheets, made by a university biostatistics lecturer.">
+<meta property="og:url" content="https://biostathelper.github.io/">
+<meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"BiostatHelper","url":"https://biostathelper.github.io/",
+ "description":"Free statistics help, tools and cheat sheets for students and researchers, made by a university biostatistics lecturer.",
+ "author":{"@type":"Person","name":"BiostatHelper","jobTitle":"Biostatistics lecturer",
+  "sameAs":["https://github.com/BiostatHelper","https://www.reddit.com/user/joserco/","https://shopifea.gumroad.com/"]}}
+</script>
+<style>
+:root{
+  --navy:#1f3a5f; --navy-2:#152a47; --gold:#ffd257; --gold-2:#f5c33b;
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1c2333; --muted:#566074; --line:#e2e6ef;
+  --teal:#0f766e; --teal-soft:#e6f4f2; --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+img{max-width:100%;height:auto;display:block}
+a{color:#1d4f91}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:12px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(21,42,71,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.08rem}
+.brand img{width:34px;height:34px;border-radius:50%}
+.bar nav{display:flex;gap:4px;flex-wrap:wrap}
+.bar nav a{color:#dbe4f1;text-decoration:none;font-size:.95rem;padding:7px 12px;border-radius:999px}
+.bar nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+@media (max-width:640px){.bar nav a{padding:6px 8px;font-size:.88rem}.bar nav .opt{display:none}.brand span{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(140deg,var(--navy) 0%,var(--navy-2) 100%)}
+.hero .curve{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;opacity:.22;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:44px;align-items:center;padding-top:66px;padding-bottom:78px}
+.eyebrow{display:inline-block;margin:0 0 14px;padding:4px 14px;border:1px solid rgba(255,210,87,.55);border-radius:999px;color:var(--gold);font-size:.86rem;font-weight:600;letter-spacing:.02em}
+.hero h1{margin:0 0 16px;font-size:clamp(2rem,5vw,3.15rem);line-height:1.12;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{margin:0 0 28px;max-width:600px;font-size:1.14rem;color:#dbe4f1}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;text-decoration:none;padding:13px 22px;border-radius:12px;border:2px solid transparent;transition:transform .12s ease,background .12s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#1c2333}
+.btn.gold:hover{background:var(--gold-2)}
+.btn.ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.teal:hover{background:#115e59}
+.btn.line{border-color:var(--line);color:var(--ink);background:#fff}
+.btn.line:hover{border-color:#c5ccda}
+.btn.sm{padding:9px 16px;font-size:.94rem;border-radius:10px}
+.avatar{width:250px;height:250px;border-radius:50%;box-shadow:0 0 0 8px rgba(255,255,255,.06),0 24px 60px rgba(0,0,0,.35)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;color:#c6d2e4;font-size:.94rem}
+.facts li::before{content:"✓";color:var(--gold);font-weight:700;margin-right:7px}
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;gap:26px;padding-top:40px;padding-bottom:56px}
+  .avatar{width:112px;height:112px;order:-1}
+  .hero .curve{height:90px;opacity:.16}
+}
+
+/* sections */
+section{padding:64px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{margin:0 0 6px;color:var(--teal);font-weight:700;font-size:.85rem;letter-spacing:.09em;text-transform:uppercase}
+h2{margin:0 0 10px;font-size:clamp(1.55rem,3.2vw,2.05rem);line-height:1.2;letter-spacing:-.015em}
+.sub{margin:0 0 30px;max-width:720px;color:var(--muted);font-size:1.05rem}
+h3{margin:0 0 6px;font-size:1.13rem;line-height:1.3}
+.group{margin:44px 0 16px;font-size:1.2rem;display:flex;align-items:center;gap:10px}
+.group::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 20px;display:flex;flex-direction:column}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:800;margin-bottom:12px}
+.step .q{margin:0 0 8px;font-weight:700;font-size:1.06rem;line-height:1.3}
+.step p{margin:0 0 14px;color:var(--muted);font-size:.96rem}
+.step a{margin-top:auto;font-weight:700;text-decoration:none}
+.step a:hover{text-decoration:underline}
+.step .w{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.also{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
+.also li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.95rem}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+.about p{margin:0 0 14px}
+.about .box{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.about ul{margin:0;padding-left:20px}
+.about li{margin:0 0 8px}
+@media (max-width:820px){.about{grid-template-columns:1fr;gap:20px}}
+
+/* projects */
+.tag{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.tool{background:var(--teal-soft);color:#0b5c56}
+.tag.code{background:#eceff5;color:#3b4558}
+.tag.free{background:#e5f5ea;color:#17643a}
+.tag.paid{background:#fff3cf;color:#6b5200}
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 10px 30px rgba(28,35,51,.06)}
+.feature h3{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:10px}
+.feature p{margin:0 0 14px;color:var(--muted)}
+.feature ul{margin:0 0 20px;padding:0;list-style:none}
+.feature li{position:relative;padding-left:26px;margin-bottom:7px;font-size:.98rem}
+.feature li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(28,35,51,.14);display:block}
+.shot .chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#eef1f6;border-bottom:1px solid var(--line)}
+.shot .chrome i{width:10px;height:10px;border-radius:50%;background:#c9d0dc}
+.shot .chrome span{margin-left:8px;font-size:.74rem;color:#6a7386;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:860px){.feature{grid-template-columns:1fr;padding:22px}}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.grid.c3,.grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;align-items:flex-start;color:inherit;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+a.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(28,35,51,.09);border-color:#c9d1e0}
+.card p{margin:0 0 14px;color:var(--muted);font-size:.96rem}
+.card .go{margin-top:auto;font-weight:700;color:#1d4f91;font-size:.96rem}
+a.card:hover .go{text-decoration:underline}
+.note{margin:14px 0 0;color:var(--muted);font-size:.88rem}
+
+/* quick answers */
+.qa{max-width:820px}
+.qa details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.qa summary{cursor:pointer;list-style:none;padding:16px 46px 16px 20px;font-weight:700;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:20px;top:12px;font-size:1.4rem;font-weight:400;color:var(--teal)}
+.qa details[open] summary::after{content:"–"}
+.qa details p{margin:0;padding:0 20px 18px;color:#3a4356}
+
+/* find me */
+.find .card h3{display:flex;align-items:center;gap:10px}
+.find .ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:var(--navy);color:var(--gold);font-weight:800;font-size:.95rem;flex:none}
+
+footer{background:var(--navy-2);color:#b9c5d8;font-size:.9rem;padding:34px 0 40px}
+footer .wrap{display:grid;gap:10px}
+footer a{color:#fff}
+footer .brandline{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1rem}
+footer .brandline img{width:30px;height:30px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/favicon.png" alt="" width="34" height="34"><span>BiostatHelper</span></a>
+    <nav aria-label="Sections">
+      <a href="#what">What I do</a>
+      <a href="#projects">Projects</a>
+      <a href="#answers" class="opt">Quick answers</a>
+      <a href="#find">Find me</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <svg class="curve" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 222 C 520 222, 720 216, 810 150 C 890 92, 930 14, 1000 14 C 1070 14, 1110 92, 1190 150 C 1194 153, 1197 155, 1200 157" fill="none" stroke="#ffd257" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    <line x1="0" y1="228" x2="1200" y2="228" stroke="#ffffff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Biostatistics lecturer · Free statistics help</p>
+      <h1>Stuck with statistics?<br><em>I can help.</em></h1>
+      <p class="lead">I'm BiostatHelper. I teach biostatistics at a university, and I make free tools, R scripts and cheat sheets for students and researchers who need to plan a study, choose a test, run it and report it.</p>
+      <div class="cta">
+        <a class="btn gold" href="https://biostathelper.github.io/sample-size-calculator/">Try the sample size calculator</a>
+        <a class="btn ghost" href="#projects">See all projects</a>
+      </div>
+      <ul class="facts">
+        <li>Most things here are free</li>
+        <li>No sign-up for the tools</li>
+        <li>Written in plain English</li>
+      </ul>
+    </div>
+    <img class="avatar" src="assets/logo-400.png" alt="BiostatHelper logo: a bell curve with the letters BH" width="250" height="250">
+  </div>
+</div>
+
+<main id="main">
+
+<section id="what">
+  <div class="wrap">
+    <p class="kicker">What I do</p>
+    <h2>Help for every step of your analysis</h2>
+    <p class="sub">Most students get stuck on the same four questions. I made a free resource for each one.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="n">1</span>
+        <span class="w">Plan</span>
+        <p class="q">"How many participants do I need?"</p>
+        <p>Sample size for diagnostic accuracy, kappa, ICC and prevalence studies, with a paragraph for your ethics form.</p>
+        <a href="https://biostathelper.github.io/sample-size-calculator/">Sample size calculator →</a>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <span class="w">Choose</span>
+        <p class="q">"Which test should I use?"</p>
+        <p>t-test, ANOVA, chi-square, correlation, regression or a non-parametric test: simple decision tables.</p>
+        <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/blob/main/which-test.md">Which-test cheat sheet →</a>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <span class="w">Run</span>
+        <p class="q">"How do I run it in R or SPSS?"</p>
+        <p>Short scripts with comments. Change the data, run the script, read the result.</p>
+        <a href="https://github.com/BiostatHelper/free-stats-r-examples">Free R scripts →</a>
+      </div>
+      <div class="step">
+        <span class="n">4</span>
+        <span class="w">Report</span>
+        <p class="q">"How do I write the results?"</p>
+        <p>Fill-in-the-blank APA sentences for 16 tests, and which effect size to report.</p>
+        <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/blob/main/apa-results-templates.md">APA results templates →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="about">
+  <div class="wrap about">
+    <div>
+      <p class="kicker">About me</p>
+      <h2>I try to make statistics simple</h2>
+      <p>I am a biostatistics lecturer at a university. Statistics is a small part of a thesis, but it stops many good students for weeks.</p>
+      <p>So I try to give short and practical answers: which test, how many people, how to write the result. I share most of this work for free, and I answer statistics questions on Reddit as <a href="https://www.reddit.com/user/joserco/">u/joserco</a>.</p>
+    </div>
+    <div class="box">
+      <h3>I can help with</h3>
+      <ul>
+        <li>Choosing the right statistical test</li>
+        <li>t-test, ANOVA, chi-square, correlation, regression, non-parametric tests</li>
+        <li>Sample size and power</li>
+        <li>R and SPSS</li>
+        <li>Writing results in APA style</li>
+        <li>High-school statistics: AP, IB, IGCSE and A-Level</li>
+        <li>Publishing in WoS and Scopus journals</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="kicker">Projects</p>
+    <h2>Things I made</h2>
+    <p class="sub">A web tool, open code, free downloads and a few study guides.</p>
+
+    <div class="feature">
+      <div>
+        <span class="tag tool">Free web tool</span>
+        <h3>Sample Size Calculator</h3>
+        <p>Sample size for the study designs that G*Power does not cover: diagnostic accuracy (sensitivity and specificity), Cohen's kappa, ICC and prevalence.</p>
+        <ul>
+          <li>Gives the number, the calculation steps and a ready-to-paste paragraph with references</li>
+          <li>Runs in your browser. No sign-up, no data is sent</li>
+          <li>Formulas checked against R (<a href="https://github.com/BiostatHelper/sample-size-calculator/blob/main/VALIDATION.md">validation report</a>)</li>
+        </ul>
+        <div class="cta">
+          <a class="btn teal sm" href="https://biostathelper.github.io/sample-size-calculator/">Open the calculator</a>
+          <a class="btn line sm" href="https://github.com/BiostatHelper/sample-size-calculator">Code on GitHub</a>
+        </div>
+      </div>
+      <a class="shot" href="https://biostathelper.github.io/sample-size-calculator/" aria-label="Open the sample size calculator">
+        <div class="chrome"><i></i><i></i><i></i><span>biostathelper.github.io/sample-size-calculator</span></div>
+        <img src="assets/sample-size-calculator.webp" alt="Screenshot of the sample size calculator: a diagnostic accuracy study that needs 692 participants" width="1040" height="820">
+      </a>
+    </div>
+
+    <h3 class="group">Free code and cheat sheets</h3>
+    <div class="grid c2">
+      <a class="card" href="https://github.com/BiostatHelper/free-stats-r-examples">
+        <span class="tag code">GitHub · R code</span>
+        <h3>Free R scripts that write the APA sentence</h3>
+        <p>7 short base-R scripts: Welch t-test, paired t-test, one-way ANOVA with Tukey, Mann-Whitney, chi-square, correlation and linear regression. Each one runs the test and prints the APA sentence.</p>
+        <span class="go">Open on GitHub →</span>
+      </a>
+      <a class="card" href="https://github.com/BiostatHelper/statistics-cheat-sheets">
+        <span class="tag code">GitHub · Cheat sheets</span>
+        <h3>Statistics cheat sheets</h3>
+        <p>Three short pages: which statistical test to use, APA results templates for 16 tests, and an effect size cheat sheet with small, medium and large values.</p>
+        <span class="go">Open on GitHub →</span>
+      </a>
+    </div>
+
+    <h3 class="group">Free downloads</h3>
+    <div class="grid c3">
+      <a class="card" href="https://shopifea.gumroad.com/l/free-which-statistical-test?utm_source=website">
+        <span class="tag free">Free PDF</span>
+        <h3>Which Statistical Test?</h3>
+        <p>A 1-page test chooser with APA result sentences. Good to print and keep on your desk.</p>
+        <span class="go">Get it free →</span>
+      </a>
+      <a class="card" href="https://shopifea.gumroad.com/l/thesis-statistics-reporting-kit?utm_source=website">
+        <span class="tag free">Free PDF + Word</span>
+        <h3>Thesis Statistics Reporting Kit</h3>
+        <p>APA results templates for 12 statistical tests. Fill in your numbers and paste into your thesis.</p>
+        <span class="go">Get it free →</span>
+      </a>
+      <a class="card" href="https://shopifea.gumroad.com/l/thesis-statistics-r-spss-templates?utm_source=website">
+        <span class="tag free">Free R + SPSS</span>
+        <h3>R Scripts + SPSS Syntax for 12 Tests</h3>
+        <p>Analysis templates for thesis students. Run the test and get the APA sentence.</p>
+        <span class="go">Get it free →</span>
+      </a>
+    </div>
+    <p class="note">Free downloads are on Gumroad. Type 0 in the price box to get them for free.</p>
+
+    <h3 class="group">Study guides and kits</h3>
+    <div class="grid c4">
+      <a class="card" href="https://shopifea.gumroad.com/l/ap-statistics-study-guide?utm_source=website">
+        <span class="tag paid">Study guide</span>
+        <h3>AP Statistics</h3>
+        <p>Study guide and cheat sheet for the new 5-unit course (2026-27).</p>
+        <span class="go">See the guide →</span>
+      </a>
+      <a class="card" href="https://shopifea.gumroad.com/l/ib-math-statistics-study-guide?utm_source=website">
+        <span class="tag paid">Study guide</span>
+        <h3>IB Math: Statistics &amp; Probability</h3>
+        <p>Topic 4 cheat sheet for AA and AI, Standard Level.</p>
+        <span class="go">See the guide →</span>
+      </a>
+      <a class="card" href="https://shopifea.gumroad.com/l/igcse-a-level-statistics-study-guide?utm_source=website">
+        <span class="tag paid">Study guide</span>
+        <h3>IGCSE &amp; A-Level Maths</h3>
+        <p>Statistics and probability revision guide and cheat sheet.</p>
+        <span class="go">See the guide →</span>
+      </a>
+      <a class="card" href="https://shopifea.gumroad.com/l/q1-journal-publishing-kit?utm_source=website">
+        <span class="tag paid">For researchers</span>
+        <h3>Q1 Journal Publishing Kit</h3>
+        <p>WoS and Scopus guide, reviewer response templates and 40 AI prompts.</p>
+        <span class="go">See the kit →</span>
+      </a>
+    </div>
+    <p class="note">These four are paid. They help me keep everything else free.</p>
+  </div>
+</section>
+
+<section class="alt" id="answers">
+  <div class="wrap">
+    <p class="kicker">Quick answers</p>
+    <h2>Questions I get every week</h2>
+    <p class="sub">Short answers. Always check the rules of your own university or journal too.</p>
+    <div class="qa">
+      <details open>
+        <summary>My Shapiro-Wilk test is significant. Can I still use a t-test?</summary>
+        <p>Often yes. With a big sample it flags tiny deviations. Look at the histogram or Q-Q plot, and with about 30 or more per group the t-test is fairly robust.</p>
+      </details>
+      <details>
+        <summary>SPSS says p = .000. What do I write?</summary>
+        <p>Write <em>p</em> &lt; .001. A p value is never exactly zero.</p>
+      </details>
+      <details>
+        <summary>Student's t-test or Welch's t-test?</summary>
+        <p>Welch's. It does not need equal variances and loses almost nothing when they are equal.</p>
+      </details>
+      <details>
+        <summary>p = .07. Can I say there was a trend?</summary>
+        <p>Better not. Report the exact p value, the effect size and the 95% confidence interval, and let the reader judge.</p>
+      </details>
+      <details>
+        <summary>Is a Likert scale ordinal or numeric?</summary>
+        <p>One item is ordinal. A total score from many items is usually treated as numeric.</p>
+      </details>
+      <details>
+        <summary>Can I run many t-tests instead of ANOVA?</summary>
+        <p>No. Each extra test raises the chance of a false positive. Use ANOVA and then post hoc tests.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="find" class="find">
+  <div class="wrap">
+    <p class="kicker">Find me</p>
+    <h2>Where to ask and what to follow</h2>
+    <p class="sub">Have a statistics question? Reddit is the best place to ask me.</p>
+    <div class="grid c3">
+      <a class="card" href="https://www.reddit.com/user/joserco/">
+        <h3><span class="ic" aria-hidden="true">r/</span>Reddit</h3>
+        <p>I answer questions about tests, R, SPSS and thesis statistics as u/joserco.</p>
+        <span class="go">u/joserco →</span>
+      </a>
+      <a class="card" href="https://github.com/BiostatHelper">
+        <h3><span class="ic" aria-hidden="true">&lt;/&gt;</span>GitHub</h3>
+        <p>All my code, cheat sheets and the calculator. Follow me there to see new things.</p>
+        <span class="go">github.com/BiostatHelper →</span>
+      </a>
+      <a class="card" href="https://shopifea.gumroad.com/?utm_source=website">
+        <h3><span class="ic" aria-hidden="true">PDF</span>Gumroad</h3>
+        <p>All free downloads and study guides in one place.</p>
+        <span class="go">shopifea.gumroad.com →</span>
+      </a>
+    </div>
+    <p class="note">Found a mistake on this site or in a cheat sheet? <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/issues">Open an issue on GitHub</a> and I will fix it.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brandline"><img src="assets/favicon.png" alt="" width="30" height="30">BiostatHelper</div>
+    <div>Free statistics help for students and researchers. The tools and cheat sheets are for learning and planning. They do not replace advice from your supervisor or a statistician.</div>
+    <div>Not affiliated with or endorsed by College Board, IB or Cambridge. All examples are my own. This site uses no cookies and no tracking.</div>
+    <div>© 2026 BiostatHelper · <a href="https://github.com/BiostatHelper">GitHub</a> · <a href="https://www.reddit.com/user/joserco/">Reddit</a> · <a href="https://shopifea.gumroad.com/?utm_source=website">Gumroad</a></div>
+  </div>
+</footer>
+</body>
+</html>

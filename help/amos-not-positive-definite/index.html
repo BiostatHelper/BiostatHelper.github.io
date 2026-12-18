@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMOS &quot;not positive definite&quot; or &quot;not admissible&quot;: how to fix</title>
-<meta name="description" content="Negative variances, loadings above 1 and a matrix that is not positive definite in AMOS: how to find the cause and what you can honestly do about it.">
+<meta name="description" content="Negative variances and a matrix that is not positive definite in AMOS: two different problems, what to check, and what you can honestly report.">
 <link rel="canonical" href="https://biostathelper.github.io/help/amos-not-positive-definite/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BiostatHelper">
 <meta property="og:title" content="AMOS &quot;not positive definite&quot; or &quot;not admissible&quot;: how to fix">
-<meta property="og:description" content="Negative variances, loadings above 1 and a matrix that is not positive definite in AMOS: how to find the cause and what you can honestly do about it.">
+<meta property="og:description" content="Negative variances and a matrix that is not positive definite in AMOS: two different problems, what to check, and what you can honestly report.">
 <meta property="og:url" content="https://biostathelper.github.io/help/amos-not-positive-definite/">
 <meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "AMOS \"not positive definite\" or \"not admissible\": how to fix",
-  "description": "Negative variances, loadings above 1 and a matrix that is not positive definite in AMOS: how to find the cause and what you can honestly do about it.",
+  "description": "Negative variances and a matrix that is not positive definite in AMOS: two different problems, what to check, and what you can honestly report.",
   "datePublished": "2026-12-18",
   "dateModified": "2026-12-18",
   "mainEntityOfPage": "https://biostathelper.github.io/help/amos-not-positive-definite/",
@@ -87,7 +87,7 @@
     <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
     <p class="pill">AMOS help</p>
     <h1>AMOS says &quot;not positive definite&quot; or &quot;This solution is not admissible&quot;. What now?</h1>
-    <p class="lead">AMOS found estimates that are impossible, like a negative variance or a correlation above 1. Do not report these numbers before you find the reason.</p>
+    <p class="lead">These messages point to two different problems. Sometimes the estimates are out of range, like a negative variance. Sometimes the data matrix itself has a problem, before any model is estimated.</p>
   </div>
 </div>
 <main id="main">
@@ -97,28 +97,30 @@ The following covariance matrix is not positive definite.
 This solution is not admissible.</div>
 
 <div class="quick"><p class="k">Quick answer</p>
-<p>Open <em>Text Output &gt; Notes for Model</em> to see which variable has the problem. Then look at three things: (1) is one error variance negative, (2) is one standardized loading above 1, (3) is the correlation between two factors above 1 or very close to it. The usual reasons are a small sample, a factor with only two items, or two factors that are really one factor.</p></div>
+<p>Open <em>Text Output &gt; Notes for Model</em> to see which message you have and which variable it names. If it is about the <strong>sample</strong> covariance matrix, the problem is in the data file (part B below). If it says the <strong>solution is not admissible</strong>, look for a negative variance or a correlation above 1 between two factors, and check the data, the model and the sample before you change anything (part A).</p></div>
 
 <h2>There are two different problems</h2>
-<h3>A. The solution is not admissible (your estimates are impossible)</h3>
-<p>AMOS ran the model but one estimate is out of range. This is also called a Heywood case. You see a negative error variance, a standardized loading above 1, or a factor correlation above 1.</p>
-<h3>B. The sample covariance matrix is not positive definite (your data has a problem)</h3>
-<p>Here the problem is in the data file before any model is fitted. Usual reasons:</p>
+<h3>A. The solution is not admissible (an estimate is out of range)</h3>
+<p>AMOS ran the model, but an estimate is out of range. The usual case is a negative variance estimate, most often for an error term. This is called a Heywood case. Other signs are a correlation above 1 between two factors, or a covariance matrix of the latent variables that is not positive definite.</p>
+<p>In a simple CFA where each item loads on one factor, a standardized loading above 1 is also a warning sign. But when an item loads on two correlated factors, a standardized loading above 1 is possible and does not always mean the solution is wrong.</p>
+<h3>B. The sample covariance matrix is not positive definite (the data have a problem)</h3>
+<p>Here the problem is in the data file. The model may not be estimated at all. Usual reasons:</p>
 <ul>
 <li>One variable is an exact sum or copy of other variables. For example the total score is in the model together with all its items.</li>
-<li>You have more variables than participants.</li>
+<li>You have as many variables as participants, or more variables than participants.</li>
 <li>The matrix was made with pairwise deletion of missing data.</li>
 </ul>
 <p>Fix for B: remove the total score or the copied variable, use fewer variables, or handle missing data in another way (see <a href="/help/amos-missing-data-means-intercepts/">the missing data page</a>).</p>
 
-<h2>Fixing a solution that is not admissible, step by step</h2>
+<h2>What to check when the solution is not admissible</h2>
 <ol>
 <li><strong>Find the variable.</strong> <em>Notes for Model</em> names it, for example e5. In <em>Estimates &gt; Variances</em> you see the value and its standard error (S.E.).</li>
+<li><strong>Check that the run finished normally.</strong> Look for messages about convergence (iteration limit) and identification first. Estimates from a run that did not converge mean nothing.</li>
 <li><strong>Check the data for that item.</strong> Look for typing errors, outliers and items that were not reverse-coded.</li>
-<li><strong>Check the factor correlations.</strong> In <em>Analysis Properties &gt; Output</em> tick <em>Standardized estimates</em>. If two factors correlate above about .90, they may not be different things. Try a model where their items load on one factor and compare the fit.</li>
-<li><strong>Check the number of items.</strong> Factors with two items and samples under about 150 to 200 give this problem much more often.</li>
-<li><strong>Look at the size of the negative variance.</strong> If it is very small and its S.E. is larger than the value (so it is not significantly different from zero), it is probably only sampling error. In this case many authors fix that variance to zero or to a small positive value like 0.005, and say so in the paper (Chen et al., 2001).</li>
-<li><strong>If the negative variance is large</strong> or significant, the model is wrong for these data. Do not fix it to zero. Change the model.</li>
+<li><strong>Check the factor correlations.</strong> In <em>Analysis Properties &gt; Output</em> tick <em>Standardized estimates</em>. If two factors correlate very highly, they may not be different things. A model where their items load on one factor is worth comparing.</li>
+<li><strong>Think about the design.</strong> Negative variance estimates are more likely with small samples, with few items for a factor (for example two) and with low loadings. There is no sample size that is safe for every model.</li>
+<li><strong>Look at the size of the negative variance and its S.E.</strong> A small negative estimate with an S.E. larger than the absolute value of the estimate <em>can</em> come from sampling variability. But a non-significant test does not prove this, because the test may have low power. A large or clearly significant negative variance may point to a wrong model, and it is a reason to look again at outliers, convergence and identification.</li>
+<li><strong>Do not hide it.</strong> There is no standard value to fix a variance to. If you add a constraint (for example fixing the variance to zero), say so, explain why, and show how the results change with and without it.</li>
 </ol>
 
 <h2>Example</h2>
@@ -127,24 +129,25 @@ This solution is not admissible.</div>
 <thead><tr><th></th><th>Estimate</th><th>S.E.</th><th>C.R.</th><th>P</th></tr></thead>
 <tbody><tr class="hl"><td>e5</td><td>−.060</td><td>.091</td><td>−.659</td><td>.510</td></tr></tbody></table></div>
 <p class="cap">Invented numbers for teaching. C.R. is the estimate divided by its S.E.</p>
-<p>The standardized loading of item 5 is 1.03. The negative variance is small and far from significant (<em>p</em> = .51). The data for item 5 look fine and the factor has three items. Here it is reasonable to fix the variance of e5 to 0.005, run the model again and report what you did.</p>
+<p>The estimate is small and it does not differ significantly from zero (<em>p</em> = .51). The run converged, the data for item 5 show no coding errors or outliers, and the factor has three items. So sampling variability is one possible explanation, but it is not proven. A careful way to go on: keep the first result in your report, estimate the model again with the variance of e5 fixed to zero as a sensitivity analysis, and compare the loadings and the fit of the two runs.</p>
 
 <h2>How to write it in your thesis</h2>
 <div class="apa"><p class="k">Example sentence</p>
-<p>The first solution gave a small negative error variance for item 5 (−0.06, <em>SE</em> = 0.09, <em>p</em> = .51). Because the estimate did not differ from zero, this variance was fixed to 0.005 and the model was estimated again (Chen et al., 2001).</p></div>
+<p>The solution contained a small negative error variance for item 5 (−0.06, <em>SE</em> = 0.09), which did not differ significantly from zero (<em>p</em> = .51). The model converged normally, and no coding errors or influential observations were found. As a sensitivity analysis, the model was estimated again with this variance fixed to zero. [Then report how the loadings and the fit indices changed.]</p></div>
 
 <h2>Common mistakes</h2>
 <ul>
-<li>Reporting the fit indices of a solution that is not admissible. The fit numbers may look good, but the solution is not valid.</li>
-<li>Fixing a large negative variance to zero without saying it.</li>
+<li>Reporting the fit indices of a solution that is not admissible without saying so.</li>
+<li>Fixing a negative variance to zero, or to a small number, without saying it.</li>
+<li>Reading a non-significant negative variance as proof that nothing is wrong.</li>
 <li>Deleting the item only to make the message go away, without checking the data first.</li>
 </ul>
-<p class="cap">Reference: Chen, F., Bollen, K. A., Paxton, P., Curran, P. J., &amp; Kirby, J. B. (2001). Improper solutions in structural equation models: Causes, consequences, and strategies. <em>Sociological Methods &amp; Research, 29</em>(4), 468–508.</p>
+<p class="cap">References: Chen, F., Bollen, K. A., Paxton, P., Curran, P. J., &amp; Kirby, J. B. (2001). Improper solutions in structural equation models: Causes, consequences, and strategies. <em>Sociological Methods &amp; Research, 29</em>(4), 468–508. Kolenikov, S., &amp; Bollen, K. A. (2012). Testing negative error variances: Is a Heywood case a symptom of misspecification? <em>Sociological Methods &amp; Research, 41</em>(1), 124–167.</p>
 
 <h2>Related help and free tools</h2>
 <div class="rel">
-<a href="/help/amos-model-probably-unidentified/"><b>&quot;The model is probably unidentified&quot;</b><span>Why AMOS asks for additional constraints, and the 5 usual causes.</span></a>
-<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A safe 6-step plan, the usual cutoffs and how to report the changes.</span></a>
+<a href="/help/amos-model-probably-unidentified/"><b>&quot;The model is probably unidentified&quot;</b><span>Why AMOS asks for additional constraints, and 5 common causes.</span></a>
+<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A careful 6-step plan, the usual cutoffs and how to report the changes.</span></a>
 <a href="/help/amos-missing-data-means-intercepts/"><b>Missing data: &quot;estimate means and intercepts&quot;</b><span>The one tick box that fixes it, and why modification indices disappear after.</span></a>
 <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/blob/main/apa-results-templates.md"><b>Free APA results templates</b><span>Fill-in-the-blank sentences for 16 tests.</span></a>
 <a href="https://biostathelper.github.io/sample-size-calculator/"><b>Free sample size calculator</b><span>For kappa, ICC, diagnostic accuracy and prevalence studies.</span></a>

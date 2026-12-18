@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPSS shows p = .000 (Sig. .000): how to report it in APA</title>
-<meta name="description" content="A p value is never zero. SPSS only shows 3 decimals. Write p &lt; .001. How to see the exact value in the output and write the full APA sentence.">
+<meta name="description" content="Sig. = .000 does not mean p is zero. SPSS shows a rounded value. Write p &lt; .001. How to see more decimals and write the full APA sentence.">
 <link rel="canonical" href="https://biostathelper.github.io/help/spss-p-value-000/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BiostatHelper">
 <meta property="og:title" content="SPSS shows p = .000 (Sig. .000): how to report it in APA">
-<meta property="og:description" content="A p value is never zero. SPSS only shows 3 decimals. Write p &lt; .001. How to see the exact value in the output and write the full APA sentence.">
+<meta property="og:description" content="Sig. = .000 does not mean p is zero. SPSS shows a rounded value. Write p &lt; .001. How to see more decimals and write the full APA sentence.">
 <meta property="og:url" content="https://biostathelper.github.io/help/spss-p-value-000/">
 <meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "SPSS shows p = .000 (Sig. .000): how to report it in APA",
-  "description": "A p value is never zero. SPSS only shows 3 decimals. Write p < .001. How to see the exact value in the output and write the full APA sentence.",
+  "description": "Sig. = .000 does not mean p is zero. SPSS shows a rounded value. Write p < .001. How to see more decimals and write the full APA sentence.",
   "datePublished": "2026-12-18",
   "dateModified": "2026-12-18",
   "mainEntityOfPage": "https://biostathelper.github.io/help/spss-p-value-000/",
@@ -87,21 +87,21 @@
     <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
     <p class="pill">SPSS help</p>
     <h1>SPSS shows Sig. = .000. How do I report this p value?</h1>
-    <p class="lead">The p value is not zero. SPSS rounds to three decimals, so every value smaller than .0005 is shown as .000.</p>
+    <p class="lead">Sig. = .000 does not mean that the p value is zero. SPSS shows a rounded number. With the usual three decimals, every value below .0005 is shown as .000.</p>
   </div>
 </div>
 <main id="main">
 <article class="narrow">
 <div class="quick"><p class="k">Quick answer</p>
-<p>Write <strong><em>p</em> &lt; .001</strong>. Never write <em>p</em> = .000 or <em>p</em> &lt; .000. A probability can be very small, but it can not be zero.</p></div>
+<p>Write <strong><em>p</em> &lt; .001</strong>. Do not write <em>p</em> = .000 or <em>p</em> &lt; .000. The .000 you see is a rounded number. It does not show that the real p value is zero.</p></div>
 
 <h2>Where you see it</h2>
-<p>In the column <em>Sig.</em>, <em>Sig. (2-tailed)</em> or, in newer versions, <em>Two-Sided p</em>. Some newer SPSS versions already print "&lt;.001" for you.</p>
+<p>In the column <em>Sig.</em>, <em>Sig. (2-tailed)</em> or, in newer versions, <em>Two-Sided p</em>. Depending on your SPSS version and display settings, the table may already show "&lt;.001".</p>
 
 <h2>How to see the exact value</h2>
 <ol>
 <li>Double-click the table in the Output window. The table opens for editing.</li>
-<li>Double-click the cell with .000. SPSS shows the full number, for example 1.02609E-4. That means 0.000103.</li>
+<li>Double-click the cell with .000. SPSS shows the number with more digits, for example 1.02611E-4. This is scientific notation for 0.000102611, so approximately 0.0001.</li>
 </ol>
 <p>You do not need this number for your thesis. It is only useful when a journal asks for exact p values or when you correct for many tests.</p>
 
@@ -109,7 +109,7 @@
 <ul>
 <li>Give the exact value with two or three decimals: <em>p</em> = .03, <em>p</em> = .027.</li>
 <li>If it is below .001, write <em>p</em> &lt; .001.</li>
-<li>No zero before the point, because p can not be larger than 1: write .027, not 0.027.</li>
+<li>No zero before the point, because p cannot be larger than 1: write .027, not 0.027.</li>
 <li><em>p</em> is in italics.</li>
 <li>Do not write "<em>p</em> = ns" or only "<em>p</em> &lt; .05" when you have the exact value.</li>
 </ul>
@@ -120,7 +120,7 @@
 <caption>Independent Samples Test (short version)</caption>
 <thead><tr><th></th><th>t</th><th>df</th><th>Sig. (2-tailed)</th><th>Mean Difference</th><th>95% CI Lower</th><th>95% CI Upper</th></tr></thead>
 <tbody><tr><td>Equal variances not assumed</td><td>4.095</td><td>77.632</td><td class="hl">.000</td><td>9.300</td><td>4.779</td><td>13.821</td></tr></tbody></table></div>
-<p class="cap">Invented numbers for teaching. The exact p value here is .0001.</p>
+<p class="cap">Invented numbers for teaching. The p value here is approximately .0001.</p>
 
 <div class="apa"><p class="k">APA sentence</p>
 <p>Students taught with method A had higher exam scores (<em>M</em> = 72.4, <em>SD</em> = 9.8) than students taught with method B (<em>M</em> = 63.1, <em>SD</em> = 10.5), <em>t</em>(77.63) = 4.10, <em>p</em> &lt; .001, <em>d</em> = 0.92, 95% CI of the difference [4.78, 13.82].</p></div>
@@ -128,15 +128,15 @@
 <h2>Common mistakes</h2>
 <ul>
 <li>Writing <em>p</em> = .000 or <em>p</em> = 0.</li>
-<li>Writing <em>p</em> &lt; .000. Nothing is smaller than zero here.</li>
+<li>Writing <em>p</em> &lt; .000. A p value cannot be below zero.</li>
 <li>Thinking a very small p means a very big effect. With a large sample, tiny differences give tiny p values. Always report an effect size too.</li>
 </ul>
 
 <h2>Related help and free tools</h2>
 <div class="rel">
-<a href="/help/spss-levene-test-which-row/"><b>Levene&#x27;s test: which row of the t-test table?</b><span>The two rows explained, with a worked example and the APA sentence.</span></a>
-<a href="/help/spss-expected-count-less-than-5/"><b>&quot;Cells have expected count less than 5&quot;</b><span>The 20% rule, when to read Fisher&#x27;s exact test, and the APA sentence.</span></a>
-<a href="/help/spss-negative-cronbach-alpha/"><b>Negative Cronbach&#x27;s alpha</b><span>The usual reason is reverse-worded items. How to find and recode them.</span></a>
+<a href="/help/spss-levene-test-which-row/"><b>Levene&#x27;s test: which row of the t-test table?</b><span>Why the second row (Welch) is the safe choice, with example and APA sentence.</span></a>
+<a href="/help/spss-expected-count-less-than-5/"><b>&quot;Cells have expected count less than 5&quot;</b><span>The 20% rule of thumb, when to read Fisher&#x27;s exact test, and the APA sentence.</span></a>
+<a href="/help/spss-negative-cronbach-alpha/"><b>Negative Cronbach&#x27;s alpha</b><span>A common reason is reverse-worded items. How to check them with the scoring key.</span></a>
 <a href="https://shopifea.gumroad.com/l/thesis-statistics-r-spss-templates?utm_source=website"><b>Free SPSS syntax and R scripts for 12 tests</b><span>Run one file and get the APA sentence.</span></a>
 <a href="https://shopifea.gumroad.com/l/thesis-statistics-reporting-kit?utm_source=website"><b>Free Thesis Statistics Reporting Kit</b><span>APA results templates in PDF and Word.</span></a>
 </div>

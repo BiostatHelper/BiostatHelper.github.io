@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPSS logistic regression: &quot;Final solution cannot be found&quot;</title>
-<meta name="description" content="Estimation terminated at iteration 20, a huge standard error and Sig. = .999: usually complete separation. How to find the zero cell and 4 ways to fix it.">
+<meta name="description" content="Estimation terminated at iteration 20, a huge standard error and Sig. = .998: often a sign of separation. How to check for it and what you can do.">
 <link rel="canonical" href="https://biostathelper.github.io/help/spss-logistic-regression-final-solution/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BiostatHelper">
 <meta property="og:title" content="SPSS logistic regression: &quot;Final solution cannot be found&quot;">
-<meta property="og:description" content="Estimation terminated at iteration 20, a huge standard error and Sig. = .999: usually complete separation. How to find the zero cell and 4 ways to fix it.">
+<meta property="og:description" content="Estimation terminated at iteration 20, a huge standard error and Sig. = .998: often a sign of separation. How to check for it and what you can do.">
 <meta property="og:url" content="https://biostathelper.github.io/help/spss-logistic-regression-final-solution/">
 <meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "SPSS logistic regression: \"Final solution cannot be found\"",
-  "description": "Estimation terminated at iteration 20, a huge standard error and Sig. = .999: usually complete separation. How to find the zero cell and 4 ways to fix it.",
+  "description": "Estimation terminated at iteration 20, a huge standard error and Sig. = .998: often a sign of separation. How to check for it and what you can do.",
   "datePublished": "2026-12-18",
   "dateModified": "2026-12-18",
   "mainEntityOfPage": "https://biostathelper.github.io/help/spss-logistic-regression-final-solution/",
@@ -87,7 +87,7 @@
     <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
     <p class="pill">SPSS help</p>
     <h1>SPSS logistic regression says &quot;Final solution cannot be found&quot;. What do I do?</h1>
-    <p class="lead">SPSS tried 20 times and the estimates kept growing. Usually one predictor separates the two outcome groups perfectly, so the odds ratio wants to be infinite.</p>
+    <p class="lead">SPSS stopped after 20 iterations without a stable solution. A common reason is separation: a predictor, or a combination of predictors, predicts the outcome perfectly for some or all cases.</p>
   </div>
 </div>
 <main id="main">
@@ -95,7 +95,7 @@
 <div class="msg">Estimation terminated at iteration number 20 because maximum iterations has been reached. Final solution cannot be found.</div>
 
 <div class="quick"><p class="k">Quick answer</p>
-<p>Do not report this model. Make a crosstab of each categorical predictor with the outcome. You will probably find <strong>a cell with zero people</strong>. That predictor is the reason. Then join categories, use Fisher's exact test for that predictor, or use Firth's logistic regression.</p></div>
+<p>Do not report this model as it is. The message alone does not prove separation, so first look at the table <em>Variables in the Equation</em>. If one row has a very large B and a huge standard error, make a crosstab of each categorical predictor with the outcome and look for <strong>a cell with zero people</strong>. Then join categories, or use a method made for this problem, such as Firth's logistic regression.</p></div>
 
 <h2>How to recognise it in the output</h2>
 <p>Look at the table <em>Variables in the Equation</em>. One row looks strange:</p>
@@ -107,23 +107,27 @@
 <tr><td>Constant</td><td>−.847</td><td>.398</td><td>4.524</td><td>1</td><td>.033</td><td>.429</td></tr>
 </tbody></table></div>
 <p class="cap">Typical pattern, shown for teaching: a very large B, a standard error in the thousands, Sig. near 1 and Exp(B) of .000 or a number with many digits.</p>
-<p>This is called complete separation (or quasi-complete separation when it happens for only one category). The predictor is in fact very strong. But the normal method can not put a number on it.</p>
+<p>This pattern points to separation. <strong>Complete separation</strong>: a predictor (or a combination of predictors) predicts the outcome perfectly for every case. <strong>Quasi-complete separation</strong>: the prediction is perfect for only a part of the cases, and the other cases overlap. For example, one treatment group has no events at all, and the other group has both events and non-events. In both situations standard maximum likelihood cannot give a finite coefficient.</p>
 
 <h2>Find the predictor</h2>
 <ol>
-<li>For each categorical predictor run <em>Analyze &gt; Descriptive Statistics &gt; Crosstabs</em> with the outcome in the columns. Look for a 0.</li>
+<li>For each categorical predictor run <em>Analyze &gt; Descriptive Statistics &gt; Crosstabs</em> with the outcome in the columns. Look for a 0. Separation can also come from a combination of predictors. Then no single crosstab has a zero, and the rows with huge standard errors are your best hint.</li>
 <li>For a numeric predictor, compare its lowest and highest value in the two outcome groups (<em>Analyze &gt; Compare Means &gt; Means</em>, with Minimum and Maximum). If the groups do not overlap, for example all patients over 60 had the event and nobody under 60 had it, that is separation.</li>
-<li>Check the number of events. With 12 events and 6 predictors this problem is very likely. A common rule is about 10 events for each predictor.</li>
+<li>Check the number of events. Few events and many estimated parameters make this problem more likely. A traditional rule of thumb is about 10 events for each estimated parameter (a predictor with four categories needs three parameters). It is a rough guide, not a universal rule.</li>
 </ol>
 
-<h2>4 honest ways to fix it</h2>
+<h2>What you can do</h2>
 <ol>
 <li><strong>Join categories</strong> when it makes sense (for example "stage III" and "stage IV"), so that no cell is empty.</li>
-<li><strong>Take that predictor out of the model</strong> and report it by itself with Fisher's exact test. Say why.</li>
-<li><strong>Use Firth's penalized logistic regression.</strong> It gives a finite odds ratio even with a zero cell. In SPSS it needs the extension <em>STATS FIRTHLOG</em> (with the R plug-in). In R it is the package <code>logistf</code>.</li>
-<li><strong>Make the model smaller</strong> if you have too many predictors for your number of events.</li>
+<li><strong>Use Firth's penalized logistic regression.</strong> It gives a finite odds ratio even with a zero cell. In SPSS it needs the extension <em>STATS FIRTHLOG</em> (with the R plug-in). In R it is the package <code>logistf</code>. Exact logistic regression is another option in some programs.</li>
+<li><strong>Make the model simpler</strong> if you have too many parameters for your number of events. Decide this from theory, not from the p values.</li>
+<li><strong>If this predictor is the only one in your model,</strong> you can describe the two groups with counts and percentages and use Fisher's exact test, as in the example below.</li>
 </ol>
-<div class="warn"><p><strong>Do not</strong> raise the maximum iterations to 100 or 1000. The message may disappear, but the estimate only gets bigger and stays meaningless.</p></div>
+<div class="warn"><p><strong>Be careful with two shortcuts.</strong></p>
+<ul>
+<li><strong>Dropping the predictor from a model with several predictors.</strong> The other coefficients can become biased, and a separate Fisher's exact test does not give the adjusted effect of that predictor.</li>
+<li><strong>Raising the maximum iterations.</strong> This helps only when the model was just slow to converge. With real separation the estimate keeps growing and the result stays meaningless.</li>
+</ul></div>
 
 <h2>Example</h2>
 <p>60 patients. Complications after surgery:</p>
@@ -134,24 +138,24 @@
 <tr><td>Standard treatment</td><td>9</td><td>21</td><td>30</td></tr>
 </tbody></table></div>
 <p class="cap">Invented numbers for teaching.</p>
-<p>Nobody in the new treatment group had a complication. The odds ratio is 0 (or infinite, if you turn it around), so logistic regression can not estimate it. Fisher's exact test gives <em>p</em> = .002.</p>
+<p>Nobody in the new treatment group had a complication, and the standard treatment group has both outcomes. This is quasi-complete separation. The sample odds ratio is 0 (or infinite, if you turn it around), so standard logistic regression cannot give a finite coefficient for treatment. The two-sided Fisher's exact test gives <em>p</em> = .002.</p>
 
 <h2>How to write it in your thesis</h2>
 <div class="apa"><p class="k">APA sentence</p>
-<p>No patient in the new treatment group had a complication (0 of 30, 0%), compared with 9 of 30 (30%) in the standard treatment group (Fisher's exact test, <em>p</em> = .002). Because of this complete separation, an odds ratio could not be estimated with standard logistic regression.</p></div>
+<p>No patient in the new treatment group had a complication (0 of 30, 0%), compared with 9 of 30 (30%) in the standard treatment group (two-sided Fisher's exact test, <em>p</em> = .002). Because of quasi-complete separation, a finite treatment coefficient could not be estimated with standard maximum likelihood logistic regression.</p></div>
 
 <h2>Common mistakes</h2>
 <ul>
 <li>Reporting Exp(B) = .000 or an odds ratio of many millions.</li>
-<li>Writing "treatment was not significant (<em>p</em> = .998)". The effect is very strong here. The Wald test just does not work in this situation.</li>
+<li>Writing "treatment was not significant (<em>p</em> = .998)". The observed association is strong in this sample, and the Wald test does not work in this situation. But separation in a small sample also does not prove that the true effect is huge.</li>
 <li>Ignoring the message because the classification table looks good.</li>
 </ul>
 
 <h2>Related help and free tools</h2>
 <div class="rel">
-<a href="/help/spss-expected-count-less-than-5/"><b>&quot;Cells have expected count less than 5&quot;</b><span>The 20% rule, when to read Fisher&#x27;s exact test, and the APA sentence.</span></a>
-<a href="/help/spss-p-value-000/"><b>SPSS shows p = .000. What do I write?</b><span>Why it is never zero, how to see the exact value, and the APA sentence.</span></a>
-<a href="/help/spss-negative-cronbach-alpha/"><b>Negative Cronbach&#x27;s alpha</b><span>The usual reason is reverse-worded items. How to find and recode them.</span></a>
+<a href="/help/spss-expected-count-less-than-5/"><b>&quot;Cells have expected count less than 5&quot;</b><span>The 20% rule of thumb, when to read Fisher&#x27;s exact test, and the APA sentence.</span></a>
+<a href="/help/spss-p-value-000/"><b>SPSS shows p = .000. What do I write?</b><span>Why .000 is only rounding, how to see more decimals, and the APA sentence.</span></a>
+<a href="/help/spss-negative-cronbach-alpha/"><b>Negative Cronbach&#x27;s alpha</b><span>A common reason is reverse-worded items. How to check them with the scoring key.</span></a>
 <a href="https://shopifea.gumroad.com/l/thesis-statistics-r-spss-templates?utm_source=website"><b>Free SPSS syntax and R scripts for 12 tests</b><span>Run one file and get the APA sentence.</span></a>
 <a href="https://shopifea.gumroad.com/l/thesis-statistics-reporting-kit?utm_source=website"><b>Free Thesis Statistics Reporting Kit</b><span>APA results templates in PDF and Word.</span></a>
 </div>

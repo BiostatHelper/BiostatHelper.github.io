@@ -101,7 +101,7 @@
 
 <h2>Message 1: "…is represented by an ellipse"</h2>
 <p>You drew a latent variable and called it <code>Anxiety</code>. But your SPSS file also has a column called <code>Anxiety</code> (for example the total score). AMOS thinks you mean that column.</p>
-<p><strong>Fix:</strong> double-click the ellipse and give it a name that is not in the data file, for example <code>Anxiety_F</code> or <code>F_Anxiety</code>. Check your error terms too. If the data file has a column called <code>e1</code>, an error term can not have that name.</p>
+<p><strong>Fix:</strong> double-click the ellipse and give it a name that is not in the data file, for example <code>Anxiety_F</code> or <code>F_Anxiety</code>. Check your error terms too. If the data file has a column called <code>e1</code>, an error term cannot have that name.</p>
 
 <h2>Message 2: "…is represented by a rectangle, but it is not an observed variable"</h2>
 <p>The name in the rectangle does not exist in the data file. Usual reasons:</p>
@@ -122,7 +122,7 @@
 
 <h2>Two tips that save time</h2>
 <ul>
-<li>Use <em>Plugins &gt; Name Unobserved Variables</em>. AMOS gives names to all empty ellipses and error terms and never uses a name from the data file.</li>
+<li>Use <em>Plugins &gt; Name Unobserved Variables</em>. AMOS automatically names the latent variables and error terms that have no name. Then check that the new names are not the same as column names in your data file.</li>
 <li>Do not type observed variable names by hand. Always drag them from <em>Variables in Dataset</em>.</li>
 </ul>
 
@@ -139,9 +139,9 @@
 
 <h2>Related help and free tools</h2>
 <div class="rel">
-<a href="/help/amos-model-probably-unidentified/"><b>&quot;The model is probably unidentified&quot;</b><span>Why AMOS asks for additional constraints, and the 5 usual causes.</span></a>
+<a href="/help/amos-model-probably-unidentified/"><b>&quot;The model is probably unidentified&quot;</b><span>Why AMOS asks for additional constraints, and 5 common causes.</span></a>
 <a href="/help/amos-missing-data-means-intercepts/"><b>Missing data: &quot;estimate means and intercepts&quot;</b><span>The one tick box that fixes it, and why modification indices disappear after.</span></a>
-<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A safe 6-step plan, the usual cutoffs and how to report the changes.</span></a>
+<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A careful 6-step plan, the usual cutoffs and how to report the changes.</span></a>
 <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/blob/main/apa-results-templates.md"><b>Free APA results templates</b><span>Fill-in-the-blank sentences for 16 tests.</span></a>
 <a href="https://biostathelper.github.io/sample-size-calculator/"><b>Free sample size calculator</b><span>For kappa, ICC, diagnostic accuracy and prevalence studies.</span></a>
 </div>

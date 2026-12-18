@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMOS &quot;not positive definite&quot; or &quot;not admissible&quot;: how to fix</title>
+<meta name="description" content="Negative variances, loadings above 1 and a matrix that is not positive definite in AMOS: how to find the cause and what you can honestly do about it.">
+<link rel="canonical" href="https://biostathelper.github.io/help/amos-not-positive-definite/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BiostatHelper">
+<meta property="og:title" content="AMOS &quot;not positive definite&quot; or &quot;not admissible&quot;: how to fix">
+<meta property="og:description" content="Negative variances, loadings above 1 and a matrix that is not positive definite in AMOS: how to find the cause and what you can honestly do about it.">
+<meta property="og:url" content="https://biostathelper.github.io/help/amos-not-positive-definite/">
+<meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/help/help.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AMOS \"not positive definite\" or \"not admissible\": how to fix",
+  "description": "Negative variances, loadings above 1 and a matrix that is not positive definite in AMOS: how to find the cause and what you can honestly do about it.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "mainEntityOfPage": "https://biostathelper.github.io/help/amos-not-positive-definite/",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "name": "BiostatHelper",
+   "url": "https://biostathelper.github.io/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "BiostatHelper",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://biostathelper.github.io/assets/logo-400.png"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://biostathelper.github.io/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "SPSS & AMOS help",
+    "item": "https://biostathelper.github.io/help/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "\"Not positive definite\" and \"solution is not admissible\"",
+    "item": "https://biostathelper.github.io/help/amos-not-positive-definite/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/favicon.png" alt="" width="34" height="34"><span>BiostatHelper</span></a>
+    <nav aria-label="Site">
+      <a href="/help/" aria-current="page">SPSS &amp; AMOS help</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#shop">Shop</a>
+      <a href="/#find" class="opt">Find me</a>
+    </nav>
+  </div>
+</header>
+<div class="head">
+  <div class="narrow">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
+    <p class="pill">AMOS help</p>
+    <h1>AMOS says &quot;not positive definite&quot; or &quot;This solution is not admissible&quot;. What now?</h1>
+    <p class="lead">AMOS found estimates that are impossible, like a negative variance or a correlation above 1. Do not report these numbers before you find the reason.</p>
+  </div>
+</div>
+<main id="main">
+<article class="narrow">
+<div class="msg">The following variances are negative.
+The following covariance matrix is not positive definite.
+This solution is not admissible.</div>
+
+<div class="quick"><p class="k">Quick answer</p>
+<p>Open <em>Text Output &gt; Notes for Model</em> to see which variable has the problem. Then look at three things: (1) is one error variance negative, (2) is one standardized loading above 1, (3) is the correlation between two factors above 1 or very close to it. The usual reasons are a small sample, a factor with only two items, or two factors that are really one factor.</p></div>
+
+<h2>There are two different problems</h2>
+<h3>A. The solution is not admissible (your estimates are impossible)</h3>
+<p>AMOS ran the model but one estimate is out of range. This is also called a Heywood case. You see a negative error variance, a standardized loading above 1, or a factor correlation above 1.</p>
+<h3>B. The sample covariance matrix is not positive definite (your data has a problem)</h3>
+<p>Here the problem is in the data file before any model is fitted. Usual reasons:</p>
+<ul>
+<li>One variable is an exact sum or copy of other variables. For example the total score is in the model together with all its items.</li>
+<li>You have more variables than participants.</li>
+<li>The matrix was made with pairwise deletion of missing data.</li>
+</ul>
+<p>Fix for B: remove the total score or the copied variable, use fewer variables, or handle missing data in another way (see <a href="/help/amos-missing-data-means-intercepts/">the missing data page</a>).</p>
+
+<h2>Fixing a solution that is not admissible, step by step</h2>
+<ol>
+<li><strong>Find the variable.</strong> <em>Notes for Model</em> names it, for example e5. In <em>Estimates &gt; Variances</em> you see the value and its standard error (S.E.).</li>
+<li><strong>Check the data for that item.</strong> Look for typing errors, outliers and items that were not reverse-coded.</li>
+<li><strong>Check the factor correlations.</strong> In <em>Analysis Properties &gt; Output</em> tick <em>Standardized estimates</em>. If two factors correlate above about .90, they may not be different things. Try a model where their items load on one factor and compare the fit.</li>
+<li><strong>Check the number of items.</strong> Factors with two items and samples under about 150 to 200 give this problem much more often.</li>
+<li><strong>Look at the size of the negative variance.</strong> If it is very small and its S.E. is larger than the value (so it is not significantly different from zero), it is probably only sampling error. In this case many authors fix that variance to zero or to a small positive value like 0.005, and say so in the paper (Chen et al., 2001).</li>
+<li><strong>If the negative variance is large</strong> or significant, the model is wrong for these data. Do not fix it to zero. Change the model.</li>
+</ol>
+
+<h2>Example</h2>
+<p>A CFA with 3 factors and 150 students gives this row in the Variances table:</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>Estimate</th><th>S.E.</th><th>C.R.</th><th>P</th></tr></thead>
+<tbody><tr class="hl"><td>e5</td><td>−.060</td><td>.091</td><td>−.659</td><td>.510</td></tr></tbody></table></div>
+<p class="cap">Invented numbers for teaching. C.R. is the estimate divided by its S.E.</p>
+<p>The standardized loading of item 5 is 1.03. The negative variance is small and far from significant (<em>p</em> = .51). The data for item 5 look fine and the factor has three items. Here it is reasonable to fix the variance of e5 to 0.005, run the model again and report what you did.</p>
+
+<h2>How to write it in your thesis</h2>
+<div class="apa"><p class="k">Example sentence</p>
+<p>The first solution gave a small negative error variance for item 5 (−0.06, <em>SE</em> = 0.09, <em>p</em> = .51). Because the estimate did not differ from zero, this variance was fixed to 0.005 and the model was estimated again (Chen et al., 2001).</p></div>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Reporting the fit indices of a solution that is not admissible. The fit numbers may look good, but the solution is not valid.</li>
+<li>Fixing a large negative variance to zero without saying it.</li>
+<li>Deleting the item only to make the message go away, without checking the data first.</li>
+</ul>
+<p class="cap">Reference: Chen, F., Bollen, K. A., Paxton, P., Curran, P. J., &amp; Kirby, J. B. (2001). Improper solutions in structural equation models: Causes, consequences, and strategies. <em>Sociological Methods &amp; Research, 29</em>(4), 468–508.</p>
+
+<h2>Related help and free tools</h2>
+<div class="rel">
+<a href="/help/amos-model-probably-unidentified/"><b>&quot;The model is probably unidentified&quot;</b><span>Why AMOS asks for additional constraints, and the 5 usual causes.</span></a>
+<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A safe 6-step plan, the usual cutoffs and how to report the changes.</span></a>
+<a href="/help/amos-missing-data-means-intercepts/"><b>Missing data: &quot;estimate means and intercepts&quot;</b><span>The one tick box that fixes it, and why modification indices disappear after.</span></a>
+<a href="https://github.com/BiostatHelper/statistics-cheat-sheets/blob/main/apa-results-templates.md"><b>Free APA results templates</b><span>Fill-in-the-blank sentences for 16 tests.</span></a>
+<a href="https://biostathelper.github.io/sample-size-calculator/"><b>Free sample size calculator</b><span>For kappa, ICC, diagnostic accuracy and prevalence studies.</span></a>
+</div>
+
+<!-- SERVICE-SLOT: the "need a check?" box for the paid statistics check goes here when the service opens -->
+
+<div class="stuck">
+  <h2>Still stuck?</h2>
+  <p>Ask me on Reddit. Write what you did, copy the message you see, and say how many participants you have. I answer statistics questions there for free.</p>
+  <a class="btn" href="https://www.reddit.com/user/joserco/">Ask u/joserco on Reddit</a>
+</div>
+<p class="meta">Written by BiostatHelper, a university biostatistics lecturer. Last updated: 18 December 2026. Found a mistake? <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/issues">Tell me on GitHub</a>.</p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">BiostatHelper</strong> · Free statistics help for students and researchers.</div>
+    <div>These pages are for learning. They do not replace advice from your supervisor or a statistician. All examples use invented data. No ads on this site.</div>
+    <div>IBM, SPSS and Amos are trademarks of IBM Corp. This site is not affiliated with or endorsed by IBM.</div>
+    <div>© 2026 BiostatHelper · <a href="/">Home</a> · <a href="/help/">SPSS &amp; AMOS help</a> · <a href="https://github.com/BiostatHelper">GitHub</a> · <a href="https://www.reddit.com/user/joserco/">Reddit</a></div>
+  </div>
+</footer>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levene&#x27;s test in SPSS t-test output: which row to read?</title>
+<meta name="description" content="The SPSS Independent Samples Test table has two rows. Levene&#x27;s Sig. above .05: read the first row. If not, read the second. With example and APA sentence.">
+<link rel="canonical" href="https://biostathelper.github.io/help/spss-levene-test-which-row/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BiostatHelper">
+<meta property="og:title" content="Levene&#x27;s test in SPSS t-test output: which row to read?">
+<meta property="og:description" content="The SPSS Independent Samples Test table has two rows. Levene&#x27;s Sig. above .05: read the first row. If not, read the second. With example and APA sentence.">
+<meta property="og:url" content="https://biostathelper.github.io/help/spss-levene-test-which-row/">
+<meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/help/help.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Levene's test in SPSS t-test output: which row to read?",
+  "description": "The SPSS Independent Samples Test table has two rows. Levene's Sig. above .05: read the first row. If not, read the second. With example and APA sentence.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "mainEntityOfPage": "https://biostathelper.github.io/help/spss-levene-test-which-row/",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "name": "BiostatHelper",
+   "url": "https://biostathelper.github.io/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "BiostatHelper",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://biostathelper.github.io/assets/logo-400.png"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://biostathelper.github.io/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "SPSS & AMOS help",
+    "item": "https://biostathelper.github.io/help/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Levene's test: which row of the t-test table?",
+    "item": "https://biostathelper.github.io/help/spss-levene-test-which-row/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/favicon.png" alt="" width="34" height="34"><span>BiostatHelper</span></a>
+    <nav aria-label="Site">
+      <a href="/help/" aria-current="page">SPSS &amp; AMOS help</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#shop">Shop</a>
+      <a href="/#find" class="opt">Find me</a>
+    </nav>
+  </div>
+</header>
+<div class="head">
+  <div class="narrow">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
+    <p class="pill">SPSS help</p>
+    <h1>SPSS independent t-test: which row do I read after Levene&#x27;s test?</h1>
+    <p class="lead">The table gives you two t-tests. Levene's test only helps you choose between them. It is not your result.</p>
+  </div>
+</div>
+<main id="main">
+<article class="narrow">
+<div class="quick"><p class="k">Quick answer</p>
+<p>Look at the <em>Sig.</em> under <strong>Levene's Test for Equality of Variances</strong>.</p>
+<ul>
+<li>Sig. is <strong>above .05</strong>: read the first row, <em>Equal variances assumed</em>.</li>
+<li>Sig. is <strong>.05 or below</strong>: read the second row, <em>Equal variances not assumed</em> (this is Welch's t-test).</li>
+</ul>
+<p>Simpler and also correct: always report the second row. Welch's test works well in both cases (Delacre et al., 2017).</p></div>
+
+<h2>How to read the table</h2>
+<p>The table has two parts. The left part (F and Sig.) is Levene's test. It asks one question: do the two groups have a similar spread? The right part is the t-test. It asks your real question: are the two means different?</p>
+<div class="tw"><table>
+<caption>Independent Samples Test</caption>
+<thead><tr><th></th><th>Levene F</th><th>Levene Sig.</th><th>t</th><th>df</th><th>Sig. (2-tailed)</th><th>Mean Diff.</th><th>Std. Error Diff.</th><th>95% CI Lower</th><th>95% CI Upper</th></tr></thead>
+<tbody>
+<tr><td>Equal variances assumed</td><td>12.029</td><td class="hl">.001</td><td>2.289</td><td>48</td><td>.027</td><td>3.120</td><td>1.363</td><td>.379</td><td>5.861</td></tr>
+<tr class="hl"><td>Equal variances not assumed</td><td></td><td></td><td>2.289</td><td>38.524</td><td>.028</td><td>3.120</td><td>1.363</td><td>.362</td><td>5.878</td></tr>
+</tbody></table></div>
+<p class="cap">Invented data: 25 patients in each group. Exercise group <em>M</em> = 15.04, <em>SD</em> = 3.42. Control group <em>M</em> = 11.92, <em>SD</em> = 5.89.</p>
+
+<h2>Reading the example, step by step</h2>
+<ol>
+<li><strong>Levene's Sig. = .001.</strong> This is below .05, so the spreads are different (SD 3.42 and 5.89).</li>
+<li><strong>So read the second row.</strong> <em>t</em> = 2.289, <em>df</em> = 38.524, Sig. = .028.</li>
+<li><strong>The p value of your t-test is .028,</strong> not .001. The .001 belongs to Levene's test.</li>
+<li>The df in the second row is not a whole number. That is normal for Welch's test. Report it with two decimals.</li>
+</ol>
+<p>In this example the two groups have the same size, so <em>t</em> is the same in both rows and only the df changes. When the group sizes are different, the two rows can give very different results. That is when the choice matters most.</p>
+
+<h2>How to write it in your thesis</h2>
+<div class="apa"><p class="k">APA sentence</p>
+<p>Levene's test showed unequal variances (<em>F</em> = 12.03, <em>p</em> = .001), so Welch's t-test was used. The exercise group had higher scores (<em>M</em> = 15.04, <em>SD</em> = 3.42) than the control group (<em>M</em> = 11.92, <em>SD</em> = 5.89), <em>t</em>(38.52) = 2.29, <em>p</em> = .028, <em>d</em> = 0.65, 95% CI of the difference [0.36, 5.88].</p></div>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Reporting Levene's Sig. as the p value of the t-test. This is the most common mistake with this table.</li>
+<li>Writing "the groups are different" because Levene's test is significant. It only says the spreads are different.</li>
+<li>Rounding the Welch df to a whole number.</li>
+<li>Using this table for paired data (before and after in the same people). That needs the paired-samples t-test.</li>
+</ul>
+<p class="cap">Reference: Delacre, M., Lakens, D., &amp; Leys, C. (2017). Why psychologists should by default use Welch's t-test instead of Student's t-test. <em>International Review of Social Psychology, 30</em>(1), 92–101.</p>
+
+<h2>Related help and free tools</h2>
+<div class="rel">
+<a href="/help/spss-p-value-000/"><b>SPSS shows p = .000. What do I write?</b><span>Why it is never zero, how to see the exact value, and the APA sentence.</span></a>
+<a href="/help/spss-expected-count-less-than-5/"><b>&quot;Cells have expected count less than 5&quot;</b><span>The 20% rule, when to read Fisher&#x27;s exact test, and the APA sentence.</span></a>
+<a href="/help/spss-negative-cronbach-alpha/"><b>Negative Cronbach&#x27;s alpha</b><span>The usual reason is reverse-worded items. How to find and recode them.</span></a>
+<a href="https://shopifea.gumroad.com/l/thesis-statistics-r-spss-templates?utm_source=website"><b>Free SPSS syntax and R scripts for 12 tests</b><span>Run one file and get the APA sentence.</span></a>
+<a href="https://shopifea.gumroad.com/l/thesis-statistics-reporting-kit?utm_source=website"><b>Free Thesis Statistics Reporting Kit</b><span>APA results templates in PDF and Word.</span></a>
+</div>
+
+<!-- SERVICE-SLOT: the "need a check?" box for the paid statistics check goes here when the service opens -->
+
+<div class="stuck">
+  <h2>Still stuck?</h2>
+  <p>Ask me on Reddit. Write what you did, copy the message you see, and say how many participants you have. I answer statistics questions there for free.</p>
+  <a class="btn" href="https://www.reddit.com/user/joserco/">Ask u/joserco on Reddit</a>
+</div>
+<p class="meta">Written by BiostatHelper, a university biostatistics lecturer. Last updated: 18 December 2026. Found a mistake? <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/issues">Tell me on GitHub</a>.</p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">BiostatHelper</strong> · Free statistics help for students and researchers.</div>
+    <div>These pages are for learning. They do not replace advice from your supervisor or a statistician. All examples use invented data. No ads on this site.</div>
+    <div>IBM, SPSS and Amos are trademarks of IBM Corp. This site is not affiliated with or endorsed by IBM.</div>
+    <div>© 2026 BiostatHelper · <a href="/">Home</a> · <a href="/help/">SPSS &amp; AMOS help</a> · <a href="https://github.com/BiostatHelper">GitHub</a> · <a href="https://www.reddit.com/user/joserco/">Reddit</a></div>
+  </div>
+</footer>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>

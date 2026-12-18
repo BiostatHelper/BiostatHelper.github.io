@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negative Cronbach&#x27;s alpha in SPSS: why and how to fix it</title>
+<meta name="description" content="SPSS warns about &quot;a negative average covariance among items&quot;. The usual reason is reverse-worded items that were not recoded. How to find and fix them.">
+<link rel="canonical" href="https://biostathelper.github.io/help/spss-negative-cronbach-alpha/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BiostatHelper">
+<meta property="og:title" content="Negative Cronbach&#x27;s alpha in SPSS: why and how to fix it">
+<meta property="og:description" content="SPSS warns about &quot;a negative average covariance among items&quot;. The usual reason is reverse-worded items that were not recoded. How to find and fix them.">
+<meta property="og:url" content="https://biostathelper.github.io/help/spss-negative-cronbach-alpha/">
+<meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/help/help.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Negative Cronbach's alpha in SPSS: why and how to fix it",
+  "description": "SPSS warns about \"a negative average covariance among items\". The usual reason is reverse-worded items that were not recoded. How to find and fix them.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "mainEntityOfPage": "https://biostathelper.github.io/help/spss-negative-cronbach-alpha/",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "name": "BiostatHelper",
+   "url": "https://biostathelper.github.io/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "BiostatHelper",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://biostathelper.github.io/assets/logo-400.png"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://biostathelper.github.io/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "SPSS & AMOS help",
+    "item": "https://biostathelper.github.io/help/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Negative Cronbach's alpha",
+    "item": "https://biostathelper.github.io/help/spss-negative-cronbach-alpha/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/favicon.png" alt="" width="34" height="34"><span>BiostatHelper</span></a>
+    <nav aria-label="Site">
+      <a href="/help/" aria-current="page">SPSS &amp; AMOS help</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#shop">Shop</a>
+      <a href="/#find" class="opt">Find me</a>
+    </nav>
+  </div>
+</header>
+<div class="head">
+  <div class="narrow">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
+    <p class="pill">SPSS help</p>
+    <h1>My Cronbach&#x27;s alpha is negative in SPSS. What went wrong?</h1>
+    <p class="lead">Alpha should be between 0 and 1. A negative value almost always means that some items point in the opposite direction.</p>
+  </div>
+</div>
+<main id="main">
+<article class="narrow">
+<div class="msg">The value is negative due to a negative average covariance among items. This violates reliability model assumptions. You may want to check item codings.</div>
+
+<div class="quick"><p class="k">Quick answer</p>
+<p>You probably have <strong>reverse-worded items that are not recoded</strong>. For example "I feel calm" in an anxiety scale. Recode these items so that a high number means the same thing in every item, then run the reliability analysis again.</p></div>
+
+<h2>Find the problem items</h2>
+<ol>
+<li>Go to <em>Analyze &gt; Scale &gt; Reliability Analysis</em> and put your items in.</li>
+<li>Click <em>Statistics…</em> and tick <em>Correlations</em> (under Inter-Item) and <em>Scale if item deleted</em>.</li>
+<li>In the <strong>Inter-Item Correlation Matrix</strong> look for minus signs. Items that correlate negatively with most other items are your reverse-worded items.</li>
+<li>In <strong>Item-Total Statistics</strong> the same items have a negative <em>Corrected Item-Total Correlation</em>.</li>
+<li>Read the wording of these items in your questionnaire to be sure.</li>
+</ol>
+
+<h2>Recode them</h2>
+<p>The rule is: new value = (lowest answer + highest answer) − old value. For a 1 to 5 scale that is 6 − old value. For a 1 to 7 scale it is 8 − old value. For a 0 to 4 scale it is 4 − old value.</p>
+<p>In SPSS: <em>Transform &gt; Compute Variable</em>. Target variable: <code>item2_r</code>. Numeric expression: <code>6 - item2</code>. Do this for each reverse-worded item. Then use the new <code>_r</code> variables in the reliability analysis and in the total score.</p>
+<p>Make a new variable. Do not overwrite the old one. If you run the recode two times on the same variable, the item turns back.</p>
+
+<h2>Example</h2>
+<p>A 6-item scale, answers from 1 to 5, 120 students. Items 2, 4 and 6 are negatively worded.</p>
+<div class="tw"><table>
+<caption>Inter-Item Correlation Matrix (before recoding)</caption>
+<thead><tr><th></th><th>item1</th><th>item2</th><th>item3</th><th>item4</th><th>item5</th><th>item6</th></tr></thead>
+<tbody>
+<tr><td>item1</td><td>1.00</td><td class="hl">−.45</td><td>.29</td><td class="hl">−.35</td><td>.29</td><td class="hl">−.36</td></tr>
+<tr><td>item2</td><td class="hl">−.45</td><td>1.00</td><td class="hl">−.43</td><td>.47</td><td class="hl">−.44</td><td>.44</td></tr>
+<tr><td>item3</td><td>.29</td><td class="hl">−.43</td><td>1.00</td><td class="hl">−.35</td><td>.29</td><td class="hl">−.32</td></tr>
+</tbody></table></div>
+<p class="cap">Invented data, first three rows. Items 2, 4 and 6 correlate positively with each other and negatively with items 1, 3 and 5.</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>Cronbach's Alpha</th><th>N of Items</th></tr></thead>
+<tbody>
+<tr><td>Before recoding</td><td>−.897</td><td>6</td></tr>
+<tr class="hl"><td>After recoding items 2, 4 and 6</td><td>.795</td><td>6</td></tr>
+</tbody></table></div>
+
+<h2>How to write it in your thesis</h2>
+<div class="apa"><p class="k">APA sentence</p>
+<p>Three negatively worded items (items 2, 4 and 6) were reverse-coded before analysis. Internal consistency of the scale was acceptable (Cronbach's α = .79).</p></div>
+
+<h2>If alpha is still negative or very low after recoding</h2>
+<ul>
+<li><strong>Data entry errors.</strong> Run Frequencies. A 55 in a 1 to 5 item destroys alpha.</li>
+<li><strong>The items do not measure one thing.</strong> A knowledge test or a checklist of different events is not one scale. Or your scale has subscales: compute alpha for each subscale.</li>
+<li><strong>Very few items or a very small sample.</strong> With two or three items and 20 people, alpha jumps a lot by chance.</li>
+<li><strong>A translated item was understood in the opposite way.</strong> Look at the item-total correlation for each item.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Reporting the negative value or writing "α = 0".</li>
+<li>Deleting the negative items to get a better alpha. They are usually good items that only need recoding.</li>
+<li>Recoding for alpha but then computing the total score with the old items.</li>
+</ul>
+
+<h2>Related help and free tools</h2>
+<div class="rel">
+<a href="/help/spss-p-value-000/"><b>SPSS shows p = .000. What do I write?</b><span>Why it is never zero, how to see the exact value, and the APA sentence.</span></a>
+<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A safe 6-step plan, the usual cutoffs and how to report the changes.</span></a>
+<a href="/help/spss-levene-test-which-row/"><b>Levene&#x27;s test: which row of the t-test table?</b><span>The two rows explained, with a worked example and the APA sentence.</span></a>
+<a href="https://shopifea.gumroad.com/l/thesis-statistics-r-spss-templates?utm_source=website"><b>Free SPSS syntax and R scripts for 12 tests</b><span>Run one file and get the APA sentence.</span></a>
+<a href="https://shopifea.gumroad.com/l/thesis-statistics-reporting-kit?utm_source=website"><b>Free Thesis Statistics Reporting Kit</b><span>APA results templates in PDF and Word.</span></a>
+</div>
+
+<!-- SERVICE-SLOT: the "need a check?" box for the paid statistics check goes here when the service opens -->
+
+<div class="stuck">
+  <h2>Still stuck?</h2>
+  <p>Ask me on Reddit. Write what you did, copy the message you see, and say how many participants you have. I answer statistics questions there for free.</p>
+  <a class="btn" href="https://www.reddit.com/user/joserco/">Ask u/joserco on Reddit</a>
+</div>
+<p class="meta">Written by BiostatHelper, a university biostatistics lecturer. Last updated: 18 December 2026. Found a mistake? <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/issues">Tell me on GitHub</a>.</p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">BiostatHelper</strong> · Free statistics help for students and researchers.</div>
+    <div>These pages are for learning. They do not replace advice from your supervisor or a statistician. All examples use invented data. No ads on this site.</div>
+    <div>IBM, SPSS and Amos are trademarks of IBM Corp. This site is not affiliated with or endorsed by IBM.</div>
+    <div>© 2026 BiostatHelper · <a href="/">Home</a> · <a href="/help/">SPSS &amp; AMOS help</a> · <a href="https://github.com/BiostatHelper">GitHub</a> · <a href="https://www.reddit.com/user/joserco/">Reddit</a></div>
+  </div>
+</footer>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>

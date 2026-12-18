@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMOS missing data: &quot;estimate means and intercepts&quot; error</title>
+<meta name="description" content="One tick box fixes the AMOS missing data error. But then modification indices and bootstrap stop working. Here are your 3 options and when to use each one.">
+<link rel="canonical" href="https://biostathelper.github.io/help/amos-missing-data-means-intercepts/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BiostatHelper">
+<meta property="og:title" content="AMOS missing data: &quot;estimate means and intercepts&quot; error">
+<meta property="og:description" content="One tick box fixes the AMOS missing data error. But then modification indices and bootstrap stop working. Here are your 3 options and when to use each one.">
+<meta property="og:url" content="https://biostathelper.github.io/help/amos-missing-data-means-intercepts/">
+<meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/help/help.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AMOS missing data: \"estimate means and intercepts\" error",
+  "description": "One tick box fixes the AMOS missing data error. But then modification indices and bootstrap stop working. Here are your 3 options and when to use each one.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "mainEntityOfPage": "https://biostathelper.github.io/help/amos-missing-data-means-intercepts/",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "name": "BiostatHelper",
+   "url": "https://biostathelper.github.io/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "BiostatHelper",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://biostathelper.github.io/assets/logo-400.png"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://biostathelper.github.io/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "SPSS & AMOS help",
+    "item": "https://biostathelper.github.io/help/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Missing data: \"estimate means and intercepts\"",
+    "item": "https://biostathelper.github.io/help/amos-missing-data-means-intercepts/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/favicon.png" alt="" width="34" height="34"><span>BiostatHelper</span></a>
+    <nav aria-label="Site">
+      <a href="/help/" aria-current="page">SPSS &amp; AMOS help</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#shop">Shop</a>
+      <a href="/#find" class="opt">Find me</a>
+    </nav>
+  </div>
+</header>
+<div class="head">
+  <div class="narrow">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
+    <p class="pill">AMOS help</p>
+    <h1>AMOS will not run with missing data and asks for &quot;means and intercepts&quot;. How do I fix it?</h1>
+    <p class="lead">Your data file has empty cells. AMOS can work with them, but only after you turn on one option. That option has a price, so read the second part too.</p>
+  </div>
+</div>
+<main id="main">
+<article class="narrow">
+<div class="msg">An error occurred while attempting to fit the model.
+In order to analyze data with missing observations, you must explicitly estimate means and intercepts.</div>
+<p class="cap">The wording can be a little different in your AMOS version.</p>
+
+<div class="quick"><p class="k">Quick answer</p>
+<p>Go to <em>View &gt; Analysis Properties &gt; Estimation</em> and tick <strong>Estimate means and intercepts</strong>. Run the model again. AMOS now uses full information maximum likelihood (FIML), which uses all the data you have and does not delete anyone.</p></div>
+
+<h2>What you lose after you tick the box</h2>
+<p>With missing data and FIML, some AMOS features do not work:</p>
+<ul>
+<li><strong>Modification indices.</strong> AMOS tells you they can not be computed with incomplete data.</li>
+<li><strong>Bootstrap</strong> (for example for indirect effects in mediation).</li>
+<li><strong>Standardized RMR</strong>, and the GFI and AGFI indices.</li>
+</ul>
+<p>CFI, TLI, RMSEA and χ² are still there.</p>
+
+<h2>Your 3 options</h2>
+<div class="tw"><table>
+<thead><tr><th>Option</th><th>How</th><th>Good when</th><th>Problem</th></tr></thead>
+<tbody>
+<tr><td>1. FIML</td><td>Tick the box above</td><td>You only need estimates and fit</td><td>No M.I., no bootstrap</td></tr>
+<tr><td>2. Complete cases</td><td>Delete rows with missing values in SPSS</td><td>Very few rows are lost (under about 5%)</td><td>You lose people and power</td></tr>
+<tr><td>3. Imputation</td><td>Fill the empty cells first</td><td>You need M.I. or bootstrap</td><td>More work to do and report</td></tr>
+</tbody></table></div>
+<p>For option 3 you can use <em>Analyze &gt; Data Imputation</em> in AMOS, or <em>Analyze &gt; Missing Value Analysis</em> (EM) or <em>Multiple Imputation</em> in SPSS. A common and honest way: report the final estimates from FIML, and use a complete or imputed file only for the modification indices and the bootstrap. Say this in your method section.</p>
+
+<h2>Before you choose, check these</h2>
+<ol>
+<li><strong>How much is missing?</strong> In SPSS run <em>Analyze &gt; Descriptive Statistics &gt; Frequencies</em> for all model variables and look at the Missing row.</li>
+<li><strong>Are the codes defined?</strong> If 99 or 999 means "no answer", define it as missing in SPSS <em>Variable View</em>. If not, it is analysed as a real number.</li>
+<li><strong>Is one variable almost empty?</strong> A variable with more than about 40% missing is a problem for every method. Think about leaving it out.</li>
+</ol>
+
+<h2>Example</h2>
+<p>240 nurses answered a 12-item scale. 17 of them skipped one or two items, so 23 of 2,880 cells are empty (0.8%). Deleting 17 people (7% of the sample) for 0.8% missing cells is a bad trade. FIML keeps all 240.</p>
+
+<h2>How to write it in your thesis</h2>
+<div class="apa"><p class="k">Example sentence</p>
+<p>In total 0.8% of the item responses were missing. Missing data were handled with full information maximum likelihood estimation in AMOS, so all 240 participants were kept in the analysis.</p></div>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Replacing missing values with the item mean. It is easy, but it makes variances too small and is not recommended.</li>
+<li>Using an imputed file and not saying it.</li>
+<li>Forgetting that the box is ticked. With complete data you do not need it, and the path diagram shows extra numbers (means and intercepts) that confuse readers.</li>
+</ul>
+
+<h2>Related help and free tools</h2>
+<div class="rel">
+<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A safe 6-step plan, the usual cutoffs and how to report the changes.</span></a>
+<a href="/help/amos-not-positive-definite/"><b>&quot;Not positive definite&quot; and &quot;solution is not admissible&quot;</b><span>Negative variances, loadings above 1 and how to deal with them honestly.</span></a>
+<a href="/help/amos-ellipse-rectangle/"><b>&quot;…is represented by an ellipse in the path diagram&quot;</b><span>AMOS reads variable names, not shapes. The 1-minute fix for both versions.</span></a>
+<a href="https://github.com/BiostatHelper/statistics-cheat-sheets/blob/main/apa-results-templates.md"><b>Free APA results templates</b><span>Fill-in-the-blank sentences for 16 tests.</span></a>
+<a href="https://biostathelper.github.io/sample-size-calculator/"><b>Free sample size calculator</b><span>For kappa, ICC, diagnostic accuracy and prevalence studies.</span></a>
+</div>
+
+<!-- SERVICE-SLOT: the "need a check?" box for the paid statistics check goes here when the service opens -->
+
+<div class="stuck">
+  <h2>Still stuck?</h2>
+  <p>Ask me on Reddit. Write what you did, copy the message you see, and say how many participants you have. I answer statistics questions there for free.</p>
+  <a class="btn" href="https://www.reddit.com/user/joserco/">Ask u/joserco on Reddit</a>
+</div>
+<p class="meta">Written by BiostatHelper, a university biostatistics lecturer. Last updated: 18 December 2026. Found a mistake? <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/issues">Tell me on GitHub</a>.</p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">BiostatHelper</strong> · Free statistics help for students and researchers.</div>
+    <div>These pages are for learning. They do not replace advice from your supervisor or a statistician. All examples use invented data. No ads on this site.</div>
+    <div>IBM, SPSS and Amos are trademarks of IBM Corp. This site is not affiliated with or endorsed by IBM.</div>
+    <div>© 2026 BiostatHelper · <a href="/">Home</a> · <a href="/help/">SPSS &amp; AMOS help</a> · <a href="https://github.com/BiostatHelper">GitHub</a> · <a href="https://www.reddit.com/user/joserco/">Reddit</a></div>
+  </div>
+</footer>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>

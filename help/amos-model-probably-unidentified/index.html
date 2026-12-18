@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMOS &quot;The model is probably unidentified&quot;: how to fix it</title>
+<meta name="description" content="AMOS asks you to impose 1 or more additional constraints. Here is what the message means, the 5 usual causes, and the exact clicks to fix each one.">
+<link rel="canonical" href="https://biostathelper.github.io/help/amos-model-probably-unidentified/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BiostatHelper">
+<meta property="og:title" content="AMOS &quot;The model is probably unidentified&quot;: how to fix it">
+<meta property="og:description" content="AMOS asks you to impose 1 or more additional constraints. Here is what the message means, the 5 usual causes, and the exact clicks to fix each one.">
+<meta property="og:url" content="https://biostathelper.github.io/help/amos-model-probably-unidentified/">
+<meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/help/help.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AMOS \"The model is probably unidentified\": how to fix it",
+  "description": "AMOS asks you to impose 1 or more additional constraints. Here is what the message means, the 5 usual causes, and the exact clicks to fix each one.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "mainEntityOfPage": "https://biostathelper.github.io/help/amos-model-probably-unidentified/",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "name": "BiostatHelper",
+   "url": "https://biostathelper.github.io/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "BiostatHelper",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://biostathelper.github.io/assets/logo-400.png"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://biostathelper.github.io/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "SPSS & AMOS help",
+    "item": "https://biostathelper.github.io/help/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "\"The model is probably unidentified\"",
+    "item": "https://biostathelper.github.io/help/amos-model-probably-unidentified/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/favicon.png" alt="" width="34" height="34"><span>BiostatHelper</span></a>
+    <nav aria-label="Site">
+      <a href="/help/" aria-current="page">SPSS &amp; AMOS help</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#shop">Shop</a>
+      <a href="/#find" class="opt">Find me</a>
+    </nav>
+  </div>
+</header>
+<div class="head">
+  <div class="narrow">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
+    <p class="pill">AMOS help</p>
+    <h1>AMOS says &quot;The model is probably unidentified&quot;. How do I fix it?</h1>
+    <p class="lead">AMOS can not give estimates because your model asks for more information than your data has. In most cases one missing "1" on an arrow is the reason.</p>
+  </div>
+</div>
+<main id="main">
+<article class="narrow">
+<div class="msg">The model is probably unidentified. In order to achieve identifiability, it will probably be necessary to impose 1 additional constraint.</div>
+
+<div class="quick"><p class="k">Quick answer</p>
+<p>Every latent variable (ellipse) needs a scale. Check that <strong>each factor has one loading fixed to 1</strong> and that <strong>each error term has its arrow fixed to 1</strong>. If you deleted an item, you probably deleted the item that carried the 1. Double-click another arrow of that factor, open the <em>Parameters</em> tab and type 1 in <em>Regression weight</em>.</p></div>
+
+<h2>What the message means</h2>
+<p>A model is identified when AMOS can find one best value for every parameter. If two different sets of values fit the data equally well, AMOS can not choose, so it stops.</p>
+<p>The number in the message is a hint. "1 additional constraint" usually means one factor has no scale. "3 additional constraints" in a model with three factors usually means none of them has a scale.</p>
+
+<h2>The 5 usual causes and their fixes</h2>
+<ol>
+<li><strong>A factor has no loading fixed to 1.</strong> This happens a lot after you delete an item. Fix: double-click one arrow from the factor to an item, go to <em>Parameters</em>, and type 1 in <em>Regression weight</em>. (Another option: fix the variance of the factor to 1 and leave all loadings free. Do not do both.)</li>
+<li><strong>An error term has no 1 on its arrow.</strong> If you draw error terms by hand, the arrow from e1 to the item is not fixed. Fix it to 1 the same way. The "add a unique variable" button does this for you.</li>
+<li><strong>A factor has only one or two items.</strong> A factor with two items is only identified when it is correlated with another factor in the model. A factor with one item needs its error variance fixed to a value. Fix: add items if you have them, or keep the factor correlated with the others.</li>
+<li><strong>More parameters than information.</strong> Count it (see the example below). If the degrees of freedom are negative, you must remove paths or covariances.</li>
+<li><strong>Feedback loops or too many error covariances.</strong> Two variables that point at each other, or an error covariance between a predictor and its own outcome, often make the model unidentified. Remove the extra path and run again.</li>
+</ol>
+
+<h2>Example: counting the information</h2>
+<p>You have a CFA with 2 factors and 6 items (3 items per factor).</p>
+<ul>
+<li>Information in the data: 6 × 7 / 2 = <strong>21</strong> variances and covariances.</li>
+<li>If you forget the 1s: 6 loadings + 6 error variances + 2 factor variances + 1 covariance = 15 parameters. The count looks fine (15 is less than 21), but the factors have no scale, so AMOS asks for <strong>2 additional constraints</strong>, one for each factor.</li>
+<li>With one loading fixed to 1 on each factor: 4 loadings + 6 error variances + 2 factor variances + 1 covariance = 13 parameters. Degrees of freedom = 21 − 13 = <strong>8</strong>. The model is identified.</li>
+</ul>
+<p>So a positive df is needed, but it is not enough. Each latent variable also needs its scale.</p>
+
+<h2>How to write it in your thesis</h2>
+<div class="apa"><p class="k">Example sentence</p>
+<p>The scale of each latent variable was set by fixing the loading of its first indicator to 1. The model was over-identified (<em>df</em> = 8).</p></div>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Fixing random parameters until the message goes away. Each constraint changes the model, so you must be able to explain it.</li>
+<li>Fixing a loading to 1 <em>and</em> the factor variance to 1. That is one constraint too many and it makes the fit worse.</li>
+<li>Thinking the item with the 1 is "the best item". It only sets the unit. The standardized loadings are the same whichever item you choose.</li>
+</ul>
+
+<h2>Related help and free tools</h2>
+<div class="rel">
+<a href="/help/amos-not-positive-definite/"><b>&quot;Not positive definite&quot; and &quot;solution is not admissible&quot;</b><span>Negative variances, loadings above 1 and how to deal with them honestly.</span></a>
+<a href="/help/amos-ellipse-rectangle/"><b>&quot;…is represented by an ellipse in the path diagram&quot;</b><span>AMOS reads variable names, not shapes. The 1-minute fix for both versions.</span></a>
+<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A safe 6-step plan, the usual cutoffs and how to report the changes.</span></a>
+<a href="https://github.com/BiostatHelper/statistics-cheat-sheets/blob/main/apa-results-templates.md"><b>Free APA results templates</b><span>Fill-in-the-blank sentences for 16 tests.</span></a>
+<a href="https://biostathelper.github.io/sample-size-calculator/"><b>Free sample size calculator</b><span>For kappa, ICC, diagnostic accuracy and prevalence studies.</span></a>
+</div>
+
+<!-- SERVICE-SLOT: the "need a check?" box for the paid statistics check goes here when the service opens -->
+
+<div class="stuck">
+  <h2>Still stuck?</h2>
+  <p>Ask me on Reddit. Write what you did, copy the message you see, and say how many participants you have. I answer statistics questions there for free.</p>
+  <a class="btn" href="https://www.reddit.com/user/joserco/">Ask u/joserco on Reddit</a>
+</div>
+<p class="meta">Written by BiostatHelper, a university biostatistics lecturer. Last updated: 18 December 2026. Found a mistake? <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/issues">Tell me on GitHub</a>.</p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">BiostatHelper</strong> · Free statistics help for students and researchers.</div>
+    <div>These pages are for learning. They do not replace advice from your supervisor or a statistician. All examples use invented data. No ads on this site.</div>
+    <div>IBM, SPSS and Amos are trademarks of IBM Corp. This site is not affiliated with or endorsed by IBM.</div>
+    <div>© 2026 BiostatHelper · <a href="/">Home</a> · <a href="/help/">SPSS &amp; AMOS help</a> · <a href="https://github.com/BiostatHelper">GitHub</a> · <a href="https://www.reddit.com/user/joserco/">Reddit</a></div>
+  </div>
+</footer>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>

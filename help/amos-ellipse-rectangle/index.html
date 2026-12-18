@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMOS: &quot;observed variable is represented by an ellipse&quot; fix</title>
+<meta name="description" content="AMOS decides what is observed by the variable NAME. This page shows the two versions of the ellipse and rectangle error and the 1-minute fix for each.">
+<link rel="canonical" href="https://biostathelper.github.io/help/amos-ellipse-rectangle/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BiostatHelper">
+<meta property="og:title" content="AMOS: &quot;observed variable is represented by an ellipse&quot; fix">
+<meta property="og:description" content="AMOS decides what is observed by the variable NAME. This page shows the two versions of the ellipse and rectangle error and the 1-minute fix for each.">
+<meta property="og:url" content="https://biostathelper.github.io/help/amos-ellipse-rectangle/">
+<meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/help/help.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AMOS: \"observed variable is represented by an ellipse\" fix",
+  "description": "AMOS decides what is observed by the variable NAME. This page shows the two versions of the ellipse and rectangle error and the 1-minute fix for each.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "mainEntityOfPage": "https://biostathelper.github.io/help/amos-ellipse-rectangle/",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "name": "BiostatHelper",
+   "url": "https://biostathelper.github.io/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "BiostatHelper",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://biostathelper.github.io/assets/logo-400.png"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://biostathelper.github.io/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "SPSS & AMOS help",
+    "item": "https://biostathelper.github.io/help/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "\"…is represented by an ellipse in the path diagram\"",
+    "item": "https://biostathelper.github.io/help/amos-ellipse-rectangle/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/favicon.png" alt="" width="34" height="34"><span>BiostatHelper</span></a>
+    <nav aria-label="Site">
+      <a href="/help/" aria-current="page">SPSS &amp; AMOS help</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#shop">Shop</a>
+      <a href="/#find" class="opt">Find me</a>
+    </nav>
+  </div>
+</header>
+<div class="head">
+  <div class="narrow">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
+    <p class="pill">AMOS help</p>
+    <h1>AMOS says my variable &quot;is represented by an ellipse&quot; (or a rectangle). How do I fix it?</h1>
+    <p class="lead">This error is about names, not about your statistics. AMOS compares every name in your drawing with the names in your data file.</p>
+  </div>
+</div>
+<main id="main">
+<article class="narrow">
+<div class="msg">The observed variable, Anxiety, is represented by an ellipse in the path diagram.</div>
+<div class="msg">The variable, anx1, is represented by a rectangle in the path diagram, but it is not an observed variable.</div>
+<p class="cap">The wording can be a little different in your AMOS version.</p>
+
+<div class="quick"><p class="k">Quick answer</p>
+<p>AMOS has one rule. <strong>A name that is in the data file must be in a rectangle. A name that is not in the data file must be in an ellipse.</strong> First message: your factor (ellipse) has the same name as a column in your data, so rename the factor. Second message: the name in the rectangle is not in the data file, so correct the spelling or connect the right file.</p></div>
+
+<h2>Message 1: "…is represented by an ellipse"</h2>
+<p>You drew a latent variable and called it <code>Anxiety</code>. But your SPSS file also has a column called <code>Anxiety</code> (for example the total score). AMOS thinks you mean that column.</p>
+<p><strong>Fix:</strong> double-click the ellipse and give it a name that is not in the data file, for example <code>Anxiety_F</code> or <code>F_Anxiety</code>. Check your error terms too. If the data file has a column called <code>e1</code>, an error term can not have that name.</p>
+
+<h2>Message 2: "…is represented by a rectangle, but it is not an observed variable"</h2>
+<p>The name in the rectangle does not exist in the data file. Usual reasons:</p>
+<ul>
+<li>A typing difference: <code>anx1</code> in the drawing, <code>anx_1</code> or <code>Anx01</code> in the file.</li>
+<li>You typed the variable <em>label</em> ("Anxiety item 1"). AMOS needs the variable <em>name</em>.</li>
+<li>The wrong data file is connected, or you renamed variables in SPSS after you drew the model.</li>
+</ul>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Open <em>File &gt; Data Files</em> and check that the right file is selected.</li>
+<li>Open <em>View &gt; Variables in Dataset</em>. This list shows the exact names AMOS can see.</li>
+<li>Drag the variable from this list and drop it on the rectangle. The name is now correct, with no typing.</li>
+</ol>
+
+<h2>Example</h2>
+<p>A student has the columns <code>dep1</code>, <code>dep2</code>, <code>dep3</code> and <code>Depression</code> (the mean of the three items) in SPSS. In AMOS they draw an ellipse called <code>Depression</code> with three items. AMOS stops with message 1. After they rename the ellipse to <code>Depression_F</code>, the model runs.</p>
+
+<h2>Two tips that save time</h2>
+<ul>
+<li>Use <em>Plugins &gt; Name Unobserved Variables</em>. AMOS gives names to all empty ellipses and error terms and never uses a name from the data file.</li>
+<li>Do not type observed variable names by hand. Always drag them from <em>Variables in Dataset</em>.</li>
+</ul>
+
+<h2>How to write it in your thesis</h2>
+<p>You do not report this error. But readers need to understand your figure:</p>
+<div class="apa"><p class="k">Example figure note</p>
+<p><em>Note.</em> Ellipses are latent variables and rectangles are observed items. Error terms are not shown. All values are standardized estimates.</p></div>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Changing the shape instead of the name. If you turn the factor into a rectangle, AMOS uses the total score column and your CFA becomes a different model.</li>
+<li>Keeping the old data file connected after you saved a new cleaned file.</li>
+</ul>
+
+<h2>Related help and free tools</h2>
+<div class="rel">
+<a href="/help/amos-model-probably-unidentified/"><b>&quot;The model is probably unidentified&quot;</b><span>Why AMOS asks for additional constraints, and the 5 usual causes.</span></a>
+<a href="/help/amos-missing-data-means-intercepts/"><b>Missing data: &quot;estimate means and intercepts&quot;</b><span>The one tick box that fixes it, and why modification indices disappear after.</span></a>
+<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A safe 6-step plan, the usual cutoffs and how to report the changes.</span></a>
+<a href="https://github.com/BiostatHelper/statistics-cheat-sheets/blob/main/apa-results-templates.md"><b>Free APA results templates</b><span>Fill-in-the-blank sentences for 16 tests.</span></a>
+<a href="https://biostathelper.github.io/sample-size-calculator/"><b>Free sample size calculator</b><span>For kappa, ICC, diagnostic accuracy and prevalence studies.</span></a>
+</div>
+
+<!-- SERVICE-SLOT: the "need a check?" box for the paid statistics check goes here when the service opens -->
+
+<div class="stuck">
+  <h2>Still stuck?</h2>
+  <p>Ask me on Reddit. Write what you did, copy the message you see, and say how many participants you have. I answer statistics questions there for free.</p>
+  <a class="btn" href="https://www.reddit.com/user/joserco/">Ask u/joserco on Reddit</a>
+</div>
+<p class="meta">Written by BiostatHelper, a university biostatistics lecturer. Last updated: 18 December 2026. Found a mistake? <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/issues">Tell me on GitHub</a>.</p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">BiostatHelper</strong> · Free statistics help for students and researchers.</div>
+    <div>These pages are for learning. They do not replace advice from your supervisor or a statistician. All examples use invented data. No ads on this site.</div>
+    <div>IBM, SPSS and Amos are trademarks of IBM Corp. This site is not affiliated with or endorsed by IBM.</div>
+    <div>© 2026 BiostatHelper · <a href="/">Home</a> · <a href="/help/">SPSS &amp; AMOS help</a> · <a href="https://github.com/BiostatHelper">GitHub</a> · <a href="https://www.reddit.com/user/joserco/">Reddit</a></div>
+  </div>
+</footer>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>

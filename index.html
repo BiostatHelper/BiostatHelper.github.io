@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BiostatHelper | Free statistics help, tools and cheat sheets for students and researchers</title>
-<meta name="description" content="I teach biostatistics at a university. Free sample size calculator, R scripts, APA results templates and statistics cheat sheets for thesis students and researchers.">
+<title>BiostatHelper | Statistics help, free tools and study guides for students and researchers</title>
+<meta name="description" content="I teach biostatistics at a university. Free sample size calculator, R scripts and APA results templates, plus statistics study guides for AP, IB, IGCSE and A-Level, and a journal publishing kit.">
 <link rel="canonical" href="https://biostathelper.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BiostatHelper">
 <meta property="og:title" content="BiostatHelper | Free statistics help for students and researchers">
-<meta property="og:description" content="Free sample size calculator, R scripts, APA results templates and cheat sheets, made by a university biostatistics lecturer.">
+<meta property="og:description" content="Free sample size calculator, R scripts and APA templates, plus statistics study guides. Made by a university biostatistics lecturer.">
 <meta property="og:url" content="https://biostathelper.github.io/">
 <meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -69,6 +69,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold-2);outline-of
 .btn.teal:hover{background:#115e59}
 .btn.line{border-color:var(--line);color:var(--ink);background:#fff}
 .btn.line:hover{border-color:#c5ccda}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:var(--navy-2)}
 .btn.sm{padding:9px 16px;font-size:.94rem;border-radius:10px}
 .avatar{width:250px;height:250px;border-radius:50%;box-shadow:0 0 0 8px rgba(255,255,255,.06),0 24px 60px rgba(0,0,0,.35)}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;color:#c6d2e4;font-size:.94rem}
@@ -139,6 +141,43 @@ a.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(28,35,51,.09
 a.card:hover .go{text-decoration:underline}
 .note{margin:14px 0 0;color:var(--muted);font-size:.88rem}
 
+/* shop */
+.paybar{display:flex;flex-wrap:wrap;gap:8px 22px;margin:-12px 0 6px;padding:0;list-style:none;color:var(--muted);font-size:.94rem}
+.paybar li::before{content:"✓";color:var(--teal);font-weight:800;margin-right:7px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.prod:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(28,35,51,.1);border-color:#c9d1e0}
+.prod .cover{display:block;background:#152a47;aspect-ratio:16/9}
+.prod .cover img{width:100%;height:100%;object-fit:cover}
+.prod .body{padding:18px 20px 20px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.prod .body p{margin:0 0 16px;color:var(--muted);font-size:.96rem}
+.prod .buy{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.price.free{color:#17643a}
+.prod.wide{flex-direction:row}
+.prod.wide .cover{flex:0 0 50%;aspect-ratio:auto;display:flex;align-items:center;background:#0f223a}
+.prod.wide .cover img{height:auto;object-fit:contain}
+.prod.wide .body{padding:26px 28px}
+.prod.wide h3{font-size:1.35rem}
+.prod.wide ul{margin:0 0 18px;padding:0;list-style:none}
+.prod.wide li{position:relative;padding-left:26px;margin-bottom:6px;font-size:.97rem}
+.prod.wide li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+@media (max-width:760px){.prod.wide{flex-direction:column}.prod.wide .cover{flex:none;display:block;aspect-ratio:16/9}.prod.wide .body{padding:18px 20px 20px}}
+/* the Gumroad script adds an empty logo span to product links; keep it out of our own buttons */
+a:not(.gumroad-button) .logo-full{display:none}
+
+/* service (switched on when the Gumroad product is published) */
+.service{background:linear-gradient(140deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:34px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:30px;align-items:center;margin-bottom:8px}
+.service h3{font-size:1.6rem;letter-spacing:-.01em;margin-bottom:10px}
+.service p{margin:0 0 14px;color:#dbe4f1}
+.service ul{margin:0;padding:0;list-style:none}
+.service li{position:relative;padding-left:26px;margin-bottom:8px}
+.service li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.service .box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:24px;text-align:center}
+.service .box .price{font-size:2.3rem;color:var(--gold);display:block;margin-bottom:4px}
+.service .box small{display:block;color:#c6d2e4;margin:0 0 16px}
+.service .tag{background:rgba(255,210,87,.16);color:var(--gold)}
+@media (max-width:820px){.service{grid-template-columns:1fr;padding:24px}}
+
 /* quick answers */
 .qa{max-width:820px}
 .qa details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
@@ -167,8 +206,9 @@ footer .brandline img{width:30px;height:30px;border-radius:50%}
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/favicon.png" alt="" width="34" height="34"><span>BiostatHelper</span></a>
     <nav aria-label="Sections">
-      <a href="#what">What I do</a>
-      <a href="#projects">Projects</a>
+      <a href="#what" class="opt">What I do</a>
+      <a href="#tools">Free tools</a>
+      <a href="#shop">Shop</a>
       <a href="#answers" class="opt">Quick answers</a>
       <a href="#find">Find me</a>
     </nav>
@@ -186,13 +226,13 @@ footer .brandline img{width:30px;height:30px;border-radius:50%}
       <h1>Stuck with statistics?<br><em>I can help.</em></h1>
       <p class="lead">I'm BiostatHelper. I teach biostatistics at a university, and I make free tools, R scripts and cheat sheets for students and researchers who need to plan a study, choose a test, run it and report it.</p>
       <div class="cta">
-        <a class="btn gold" href="https://biostathelper.github.io/sample-size-calculator/">Try the sample size calculator</a>
-        <a class="btn ghost" href="#projects">See all projects</a>
+        <a class="btn gold" href="#shop">Free downloads and study guides</a>
+        <a class="btn ghost" href="https://biostathelper.github.io/sample-size-calculator/">Try the sample size calculator</a>
       </div>
       <ul class="facts">
-        <li>Most things here are free</li>
-        <li>No sign-up for the tools</li>
+        <li>Free tools, no sign-up</li>
         <li>Written in plain English</li>
+        <li>By a university lecturer</li>
       </ul>
     </div>
     <img class="avatar" src="assets/logo-400.png" alt="BiostatHelper logo: a bell curve with the letters BH" width="250" height="250">
@@ -262,11 +302,11 @@ footer .brandline img{width:30px;height:30px;border-radius:50%}
   </div>
 </section>
 
-<section id="projects">
+<section id="tools">
   <div class="wrap">
-    <p class="kicker">Projects</p>
-    <h2>Things I made</h2>
-    <p class="sub">A web tool, open code, free downloads and a few study guides.</p>
+    <p class="kicker">Free tools</p>
+    <h2>Free tools and code</h2>
+    <p class="sub">A web tool and open code on GitHub. Free to use, no sign-up.</p>
 
     <div class="feature">
       <div>
@@ -289,7 +329,7 @@ footer .brandline img{width:30px;height:30px;border-radius:50%}
       </a>
     </div>
 
-    <h3 class="group">Free code and cheat sheets</h3>
+    <h3 class="group">Code and cheat sheets on GitHub</h3>
     <div class="grid c2">
       <a class="card" href="https://github.com/BiostatHelper/free-stats-r-examples">
         <span class="tag code">GitHub · R code</span>
@@ -305,61 +345,105 @@ footer .brandline img{width:30px;height:30px;border-radius:50%}
       </a>
     </div>
 
-    <h3 class="group">Free downloads</h3>
-    <div class="grid c3">
-      <a class="card" href="https://shopifea.gumroad.com/l/free-which-statistical-test?utm_source=website">
-        <span class="tag free">Free PDF</span>
-        <h3>Which Statistical Test?</h3>
-        <p>A 1-page test chooser with APA result sentences. Good to print and keep on your desk.</p>
-        <span class="go">Get it free →</span>
-      </a>
-      <a class="card" href="https://shopifea.gumroad.com/l/thesis-statistics-reporting-kit?utm_source=website">
-        <span class="tag free">Free PDF + Word</span>
-        <h3>Thesis Statistics Reporting Kit</h3>
-        <p>APA results templates for 12 statistical tests. Fill in your numbers and paste into your thesis.</p>
-        <span class="go">Get it free →</span>
-      </a>
-      <a class="card" href="https://shopifea.gumroad.com/l/thesis-statistics-r-spss-templates?utm_source=website">
-        <span class="tag free">Free R + SPSS</span>
-        <h3>R Scripts + SPSS Syntax for 12 Tests</h3>
-        <p>Analysis templates for thesis students. Run the test and get the APA sentence.</p>
-        <span class="go">Get it free →</span>
-      </a>
-    </div>
-    <p class="note">Free downloads are on Gumroad. Type 0 in the price box to get them for free.</p>
-
-    <h3 class="group">Study guides and kits</h3>
-    <div class="grid c4">
-      <a class="card" href="https://shopifea.gumroad.com/l/ap-statistics-study-guide?utm_source=website">
-        <span class="tag paid">Study guide</span>
-        <h3>AP Statistics</h3>
-        <p>Study guide and cheat sheet for the new 5-unit course (2026-27).</p>
-        <span class="go">See the guide →</span>
-      </a>
-      <a class="card" href="https://shopifea.gumroad.com/l/ib-math-statistics-study-guide?utm_source=website">
-        <span class="tag paid">Study guide</span>
-        <h3>IB Math: Statistics &amp; Probability</h3>
-        <p>Topic 4 cheat sheet for AA and AI, Standard Level.</p>
-        <span class="go">See the guide →</span>
-      </a>
-      <a class="card" href="https://shopifea.gumroad.com/l/igcse-a-level-statistics-study-guide?utm_source=website">
-        <span class="tag paid">Study guide</span>
-        <h3>IGCSE &amp; A-Level Maths</h3>
-        <p>Statistics and probability revision guide and cheat sheet.</p>
-        <span class="go">See the guide →</span>
-      </a>
-      <a class="card" href="https://shopifea.gumroad.com/l/q1-journal-publishing-kit?utm_source=website">
-        <span class="tag paid">For researchers</span>
-        <h3>Q1 Journal Publishing Kit</h3>
-        <p>WoS and Scopus guide, reviewer response templates and 40 AI prompts.</p>
-        <span class="go">See the kit →</span>
-      </a>
-    </div>
-    <p class="note">These four are paid. They help me keep everything else free.</p>
   </div>
 </section>
 
-<section class="alt" id="answers">
+<section class="alt" id="shop">
+  <div class="wrap">
+    <p class="kicker">Shop</p>
+    <h2>Downloads and study guides</h2>
+    <p class="sub">Templates for your thesis, exam guides for high-school statistics and a kit for publishing your paper.</p>
+    <ul class="paybar">
+      <li>Instant download</li>
+      <li>The buy window opens on this page</li>
+      <li>Secure checkout by Gumroad</li>
+    </ul>
+
+    <!-- SERVICE-SLOT -->
+
+    <h3 class="group">Free downloads for thesis students</h3>
+    <div class="grid c3">
+      <article class="prod">
+        <a class="cover" href="https://shopifea.gumroad.com/l/free-which-statistical-test?utm_source=website" tabindex="-1" aria-hidden="true"><img src="assets/cover-which-statistical-test.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="body">
+          <span class="tag free">Free PDF</span>
+          <h3>Which Statistical Test?</h3>
+          <p>A 1-page test chooser with copy-ready APA result sentences. Good to print and keep on your desk.</p>
+          <div class="buy"><span class="price free">Free</span><a class="btn teal sm" href="https://shopifea.gumroad.com/l/free-which-statistical-test?utm_source=website" aria-label="Get Which Statistical Test for free">Get it free</a></div>
+        </div>
+      </article>
+      <article class="prod">
+        <a class="cover" href="https://shopifea.gumroad.com/l/thesis-statistics-reporting-kit?utm_source=website" tabindex="-1" aria-hidden="true"><img src="assets/cover-thesis-reporting-kit.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="body">
+          <span class="tag free">Free PDF + Word</span>
+          <h3>Thesis Statistics Reporting Kit</h3>
+          <p>APA results templates for 12 statistical tests. Replace the numbers with yours and paste into your thesis.</p>
+          <div class="buy"><span class="price free">Free</span><a class="btn teal sm" href="https://shopifea.gumroad.com/l/thesis-statistics-reporting-kit?utm_source=website" aria-label="Get the Thesis Statistics Reporting Kit for free">Get it free</a></div>
+        </div>
+      </article>
+      <article class="prod">
+        <a class="cover" href="https://shopifea.gumroad.com/l/thesis-statistics-r-spss-templates?utm_source=website" tabindex="-1" aria-hidden="true"><img src="assets/cover-r-spss-templates.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="body">
+          <span class="tag free">Free R + SPSS</span>
+          <h3>R Scripts + SPSS Syntax for 12 Tests</h3>
+          <p>Analysis templates for thesis students. Run one file and get the APA result sentence.</p>
+          <div class="buy"><span class="price free">Free</span><a class="btn teal sm" href="https://shopifea.gumroad.com/l/thesis-statistics-r-spss-templates?utm_source=website" aria-label="Get the R and SPSS templates for free">Get it free</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="note">These three are free. Type 0 in the price box, or leave a tip if they helped you.</p>
+
+    <h3 class="group">Statistics study guides for high school</h3>
+    <div class="grid c3">
+      <article class="prod">
+        <a class="cover" href="https://shopifea.gumroad.com/l/ap-statistics-study-guide?utm_source=website" tabindex="-1" aria-hidden="true"><img src="assets/cover-ap-statistics.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="body">
+          <span class="tag paid">AP · 18 pages</span>
+          <h3>AP Statistics Exam Survival Guide</h3>
+          <p>Study guide and cheat sheet for the new 5-unit course (2026-27), with an FRQ sentence bank.</p>
+          <div class="buy"><span class="price">$12</span><a class="btn navy sm" href="https://shopifea.gumroad.com/l/ap-statistics-study-guide?utm_source=website" aria-label="Buy the AP Statistics guide for 12 dollars">Buy now</a></div>
+        </div>
+      </article>
+      <article class="prod">
+        <a class="cover" href="https://shopifea.gumroad.com/l/ib-math-statistics-study-guide?utm_source=website" tabindex="-1" aria-hidden="true"><img src="assets/cover-ib-math.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="body">
+          <span class="tag paid">IB · 16 pages</span>
+          <h3>IB Math Statistics &amp; Probability</h3>
+          <p>Topic 4 for AA and AI Standard Level, with calculator (GDC) steps.</p>
+          <div class="buy"><span class="price">$12</span><a class="btn navy sm" href="https://shopifea.gumroad.com/l/ib-math-statistics-study-guide?utm_source=website" aria-label="Buy the IB Math statistics guide for 12 dollars">Buy now</a></div>
+        </div>
+      </article>
+      <article class="prod">
+        <a class="cover" href="https://shopifea.gumroad.com/l/igcse-a-level-statistics-study-guide?utm_source=website" tabindex="-1" aria-hidden="true"><img src="assets/cover-igcse-a-level.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="body">
+          <span class="tag paid">IGCSE + A-Level · 18 pages</span>
+          <h3>IGCSE &amp; A-Level Maths Statistics</h3>
+          <p>Statistics and probability revision guide for Cambridge and Edexcel, with worked examples.</p>
+          <div class="buy"><span class="price">$12</span><a class="btn navy sm" href="https://shopifea.gumroad.com/l/igcse-a-level-statistics-study-guide?utm_source=website" aria-label="Buy the IGCSE and A-Level statistics guide for 12 dollars">Buy now</a></div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="group">For researchers</h3>
+    <article class="prod wide">
+      <a class="cover" href="https://shopifea.gumroad.com/l/q1-journal-publishing-kit?utm_source=website" tabindex="-1" aria-hidden="true"><img src="assets/cover-q1-journal-kit.webp" alt="" width="800" height="450" loading="lazy"></a>
+      <div class="body">
+        <span class="tag paid">PDF + Word</span>
+        <h3>Q1 Journal Publishing Kit</h3>
+        <p>Choose the right Web of Science or Scopus journal, avoid desk rejection and answer the reviewers.</p>
+        <ul>
+          <li>17-page practical guide and a 5-minute journal check</li>
+          <li>12 desk-rejection fixes</li>
+          <li>Word templates: cover letter and reviewer response</li>
+          <li>40 policy-safe AI prompts</li>
+        </ul>
+        <div class="buy"><span class="price">$19</span><a class="btn navy sm" href="https://shopifea.gumroad.com/l/q1-journal-publishing-kit?utm_source=website" aria-label="Buy the Q1 Journal Publishing Kit for 19 dollars">Buy now</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="answers">
   <div class="wrap">
     <p class="kicker">Quick answers</p>
     <h2>Questions I get every week</h2>
@@ -393,7 +477,7 @@ footer .brandline img{width:30px;height:30px;border-radius:50%}
   </div>
 </section>
 
-<section id="find" class="find">
+<section id="find" class="find alt">
   <div class="wrap">
     <p class="kicker">Find me</p>
     <h2>Where to ask and what to follow</h2>
@@ -411,7 +495,7 @@ footer .brandline img{width:30px;height:30px;border-radius:50%}
       </a>
       <a class="card" href="https://shopifea.gumroad.com/?utm_source=website">
         <h3><span class="ic" aria-hidden="true">PDF</span>Gumroad</h3>
-        <p>All free downloads and study guides in one place.</p>
+        <p>My store page on Gumroad, with all downloads and study guides.</p>
         <span class="go">shopifea.gumroad.com →</span>
       </a>
     </div>
@@ -425,9 +509,11 @@ footer .brandline img{width:30px;height:30px;border-radius:50%}
   <div class="wrap">
     <div class="brandline"><img src="assets/favicon.png" alt="" width="30" height="30">BiostatHelper</div>
     <div>Free statistics help for students and researchers. The tools and cheat sheets are for learning and planning. They do not replace advice from your supervisor or a statistician.</div>
-    <div>Not affiliated with or endorsed by College Board, IB or Cambridge. All examples are my own. This site uses no cookies and no tracking.</div>
+    <div>Not affiliated with or endorsed by College Board, IB or Cambridge. All examples are my own. No ads on this site. Payments and downloads are handled by Gumroad.</div>
     <div>© 2026 BiostatHelper · <a href="https://github.com/BiostatHelper">GitHub</a> · <a href="https://www.reddit.com/user/joserco/">Reddit</a> · <a href="https://shopifea.gumroad.com/?utm_source=website">Gumroad</a></div>
   </div>
 </footer>
+<!-- Gumroad overlay: product links (shopifea.gumroad.com/l/...) open in a window on this page -->
+<script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
 </html>

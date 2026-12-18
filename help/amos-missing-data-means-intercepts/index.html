@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMOS missing data: &quot;estimate means and intercepts&quot; error</title>
-<meta name="description" content="One tick box fixes the AMOS missing data error. But then modification indices and bootstrap stop working. Here are your 3 options and when to use each one.">
+<meta name="description" content="One tick box fixes the AMOS missing data error. But then modification indices and bootstrap stop working. Your options, and what not to mix.">
 <link rel="canonical" href="https://biostathelper.github.io/help/amos-missing-data-means-intercepts/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BiostatHelper">
 <meta property="og:title" content="AMOS missing data: &quot;estimate means and intercepts&quot; error">
-<meta property="og:description" content="One tick box fixes the AMOS missing data error. But then modification indices and bootstrap stop working. Here are your 3 options and when to use each one.">
+<meta property="og:description" content="One tick box fixes the AMOS missing data error. But then modification indices and bootstrap stop working. Your options, and what not to mix.">
 <meta property="og:url" content="https://biostathelper.github.io/help/amos-missing-data-means-intercepts/">
 <meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "AMOS missing data: \"estimate means and intercepts\" error",
-  "description": "One tick box fixes the AMOS missing data error. But then modification indices and bootstrap stop working. Here are your 3 options and when to use each one.",
+  "description": "One tick box fixes the AMOS missing data error. But then modification indices and bootstrap stop working. Your options, and what not to mix.",
   "datePublished": "2026-12-18",
   "dateModified": "2026-12-18",
   "mainEntityOfPage": "https://biostathelper.github.io/help/amos-missing-data-means-intercepts/",
@@ -87,7 +87,7 @@
     <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
     <p class="pill">AMOS help</p>
     <h1>AMOS will not run with missing data and asks for &quot;means and intercepts&quot;. How do I fix it?</h1>
-    <p class="lead">Your data file has empty cells. AMOS can work with them, but only after you turn on one option. That option has a price, so read the second part too.</p>
+    <p class="lead">Your data file has missing values: empty cells, or codes that are defined as missing. AMOS can work with them, but only after you turn on one option. That option has a price, so read the second part too.</p>
   </div>
 </div>
 <main id="main">
@@ -97,52 +97,70 @@ In order to analyze data with missing observations, you must explicitly estimate
 <p class="cap">The wording can be a little different in your AMOS version.</p>
 
 <div class="quick"><p class="k">Quick answer</p>
-<p>Go to <em>View &gt; Analysis Properties &gt; Estimation</em> and tick <strong>Estimate means and intercepts</strong>. Run the model again. AMOS now uses full information maximum likelihood (FIML), which uses all the data you have and does not delete anyone.</p></div>
+<p>Go to <em>View &gt; Analysis Properties &gt; Estimation</em> and tick <strong>Estimate means and intercepts</strong>. Run the model again. AMOS now uses full information maximum likelihood (FIML). FIML uses the observed values of every participant who answered at least one variable in the model, so you do not have to delete incomplete rows. It gives good estimates when the data are missing at random (see below).</p></div>
+
+<h2>Why are the values missing? (MCAR, MAR, MNAR)</h2>
+<ul>
+<li><strong>MCAR</strong> (missing completely at random): missing values have nothing to do with any variable. Example: a page of the questionnaire was not printed for some people.</li>
+<li><strong>MAR</strong> (missing at random): missing values depend on other variables that you measured, but not on the missing value itself. Example: older participants skip more items, and you have age in your data.</li>
+<li><strong>MNAR</strong> (missing not at random): missing values depend on the value that is missing. Example: people with high income do not report their income.</li>
+</ul>
+<p>FIML and multiple imputation assume MCAR or MAR. Deleting incomplete rows is in general only unbiased under MCAR. No method repairs MNAR without extra assumptions, and you cannot prove from the data alone which of the three you have. So describe who has missing values and why you think they are missing.</p>
 
 <h2>What you lose after you tick the box</h2>
-<p>With missing data and FIML, some AMOS features do not work:</p>
+<p>With incomplete data and FIML, some AMOS features do not work:</p>
 <ul>
-<li><strong>Modification indices.</strong> AMOS tells you they can not be computed with incomplete data.</li>
+<li><strong>Modification indices.</strong> AMOS tells you they cannot be computed with incomplete data.</li>
 <li><strong>Bootstrap</strong> (for example for indirect effects in mediation).</li>
 <li><strong>Standardized RMR</strong>, and the GFI and AGFI indices.</li>
 </ul>
-<p>CFI, TLI, RMSEA and χ² are still there.</p>
+<p>χ², CFI, TLI and RMSEA are normally still reported. For them AMOS also has to fit the saturated model and the independence model to the incomplete data. If one of these cannot be fitted, the indices that need it are not shown.</p>
 
 <h2>Your 3 options</h2>
 <div class="tw"><table>
-<thead><tr><th>Option</th><th>How</th><th>Good when</th><th>Problem</th></tr></thead>
+<thead><tr><th>Option</th><th>How</th><th>Assumes</th><th>Problem</th></tr></thead>
 <tbody>
-<tr><td>1. FIML</td><td>Tick the box above</td><td>You only need estimates and fit</td><td>No M.I., no bootstrap</td></tr>
-<tr><td>2. Complete cases</td><td>Delete rows with missing values in SPSS</td><td>Very few rows are lost (under about 5%)</td><td>You lose people and power</td></tr>
-<tr><td>3. Imputation</td><td>Fill the empty cells first</td><td>You need M.I. or bootstrap</td><td>More work to do and report</td></tr>
+<tr><td>1. FIML</td><td>Tick the box above</td><td>MCAR or MAR</td><td>No M.I., no bootstrap in AMOS</td></tr>
+<tr><td>2. Complete cases</td><td>Delete rows with missing values in SPSS</td><td>MCAR</td><td>Fewer people, possible bias</td></tr>
+<tr><td>3. Multiple imputation</td><td>Make several filled-in data files and pool the results</td><td>MCAR or MAR</td><td>More work to do and report</td></tr>
 </tbody></table></div>
-<p>For option 3 you can use <em>Analyze &gt; Data Imputation</em> in AMOS, or <em>Analyze &gt; Missing Value Analysis</em> (EM) or <em>Multiple Imputation</em> in SPSS. A common and honest way: report the final estimates from FIML, and use a complete or imputed file only for the modification indices and the bootstrap. Say this in your method section.</p>
+<p>There is no percentage of missing data that makes one option safe. A small amount can still bias the results if it is not missing at random, and a larger amount can be handled well when it is MAR and you have good information about the people with missing values.</p>
+
+<h2>If you need modification indices or bootstrap</h2>
+<ul>
+<li><strong>Do not mix results from different data sets.</strong> Bootstrap confidence intervals from a complete-case file or from one imputed file are not the confidence intervals of your FIML estimates. Report each analysis with its own estimates and its own intervals.</li>
+<li><strong>A single filled-in file makes the results look more certain than they are,</strong> because it treats the imputed values as real answers. Multiple imputation with pooling is the usual way to keep that uncertainty. Combining multiple imputation with bootstrap needs a proper method and is not a few clicks in AMOS.</li>
+<li><strong>Use one method for the main analysis.</strong> The confidence intervals should come from a method that fits your estimator and your way of handling missing data. For example, some other programs (such as lavaan in R, or Mplus) can bootstrap with FIML. Bayesian estimation in AMOS also works with incomplete data.</li>
+<li><strong>A complete-case analysis can be a sensitivity analysis.</strong> Present it separately and say what it is. Modification indices from complete cases are only an exploratory hint.</li>
+</ul>
 
 <h2>Before you choose, check these</h2>
 <ol>
-<li><strong>How much is missing?</strong> In SPSS run <em>Analyze &gt; Descriptive Statistics &gt; Frequencies</em> for all model variables and look at the Missing row.</li>
+<li><strong>How much is missing, and where?</strong> In SPSS run <em>Analyze &gt; Descriptive Statistics &gt; Frequencies</em> for all model variables and look at the Missing row.</li>
 <li><strong>Are the codes defined?</strong> If 99 or 999 means "no answer", define it as missing in SPSS <em>Variable View</em>. If not, it is analysed as a real number.</li>
-<li><strong>Is one variable almost empty?</strong> A variable with more than about 40% missing is a problem for every method. Think about leaving it out.</li>
+<li><strong>Who has missing values?</strong> Compare people with and without missing values on age, group and other variables. This helps you to argue for MAR.</li>
 </ol>
 
 <h2>Example</h2>
-<p>240 nurses answered a 12-item scale. 17 of them skipped one or two items, so 23 of 2,880 cells are empty (0.8%). Deleting 17 people (7% of the sample) for 0.8% missing cells is a bad trade. FIML keeps all 240.</p>
+<p>240 nurses answered a 12-item scale. 17 of them skipped one or two items, so 23 of 2,880 cells are empty (0.8%). Deleting these 17 people would remove 7% of the sample. With FIML all 240 nurses give information to the analysis.</p>
 
 <h2>How to write it in your thesis</h2>
 <div class="apa"><p class="k">Example sentence</p>
-<p>In total 0.8% of the item responses were missing. Missing data were handled with full information maximum likelihood estimation in AMOS, so all 240 participants were kept in the analysis.</p></div>
+<p>In total 0.8% of the item responses were missing (17 of 240 participants had one or two missing items). Missing data were handled with full information maximum likelihood estimation in AMOS, which assumes that data are missing at random. All 240 participants were included in the analysis.</p></div>
 
 <h2>Common mistakes</h2>
 <ul>
 <li>Replacing missing values with the item mean. It is easy, but it makes variances too small and is not recommended.</li>
 <li>Using an imputed file and not saying it.</li>
-<li>Forgetting that the box is ticked. With complete data you do not need it, and the path diagram shows extra numbers (means and intercepts) that confuse readers.</li>
+<li>Reporting FIML estimates together with bootstrap intervals from another data file as if they were one analysis.</li>
+<li>Leaving the box ticked without need. With complete data you usually do not need it, unless your model is about means (for example a comparison of latent means between groups, or a growth curve model). The path diagram then shows extra numbers (means and intercepts) that can confuse readers.</li>
 </ul>
+<p class="cap">Background reading: Enders, C. K., &amp; Bandalos, D. L. (2001). The relative performance of full information maximum likelihood estimation for missing data in structural equation models. <em>Structural Equation Modeling, 8</em>(3), 430–457.</p>
 
 <h2>Related help and free tools</h2>
 <div class="rel">
-<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A safe 6-step plan, the usual cutoffs and how to report the changes.</span></a>
-<a href="/help/amos-not-positive-definite/"><b>&quot;Not positive definite&quot; and &quot;solution is not admissible&quot;</b><span>Negative variances, loadings above 1 and how to deal with them honestly.</span></a>
+<a href="/help/amos-cfi-rmsea/"><b>Low CFI and high RMSEA: what to do</b><span>A careful 6-step plan, the usual cutoffs and how to report the changes.</span></a>
+<a href="/help/amos-not-positive-definite/"><b>&quot;Not positive definite&quot; and &quot;solution is not admissible&quot;</b><span>Two different problems, what to check, and how to report it honestly.</span></a>
 <a href="/help/amos-ellipse-rectangle/"><b>&quot;…is represented by an ellipse in the path diagram&quot;</b><span>AMOS reads variable names, not shapes. The 1-minute fix for both versions.</span></a>
 <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/blob/main/apa-results-templates.md"><b>Free APA results templates</b><span>Fill-in-the-blank sentences for 16 tests.</span></a>
 <a href="https://biostathelper.github.io/sample-size-calculator/"><b>Free sample size calculator</b><span>For kappa, ICC, diagnostic accuracy and prevalence studies.</span></a>

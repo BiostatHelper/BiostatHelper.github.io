@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Levene&#x27;s test in SPSS t-test output: which row to read?</title>
-<meta name="description" content="The SPSS Independent Samples Test table has two rows. Levene&#x27;s Sig. above .05: read the first row. If not, read the second. With example and APA sentence.">
+<meta name="description" content="The SPSS t-test output has two rows. The second row (Welch&#x27;s t-test) is the safe choice. What Levene&#x27;s test does, a worked example and the APA sentence.">
 <link rel="canonical" href="https://biostathelper.github.io/help/spss-levene-test-which-row/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BiostatHelper">
 <meta property="og:title" content="Levene&#x27;s test in SPSS t-test output: which row to read?">
-<meta property="og:description" content="The SPSS Independent Samples Test table has two rows. Levene&#x27;s Sig. above .05: read the first row. If not, read the second. With example and APA sentence.">
+<meta property="og:description" content="The SPSS t-test output has two rows. The second row (Welch&#x27;s t-test) is the safe choice. What Levene&#x27;s test does, a worked example and the APA sentence.">
 <meta property="og:url" content="https://biostathelper.github.io/help/spss-levene-test-which-row/">
 <meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Levene's test in SPSS t-test output: which row to read?",
-  "description": "The SPSS Independent Samples Test table has two rows. Levene's Sig. above .05: read the first row. If not, read the second. With example and APA sentence.",
+  "description": "The SPSS t-test output has two rows. The second row (Welch's t-test) is the safe choice. What Levene's test does, a worked example and the APA sentence.",
   "datePublished": "2026-12-18",
   "dateModified": "2026-12-18",
   "mainEntityOfPage": "https://biostathelper.github.io/help/spss-levene-test-which-row/",
@@ -87,21 +87,17 @@
     <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
     <p class="pill">SPSS help</p>
     <h1>SPSS independent t-test: which row do I read after Levene&#x27;s test?</h1>
-    <p class="lead">The table gives you two t-tests. Levene's test only helps you choose between them. It is not your result.</p>
+    <p class="lead">SPSS gives you two t-tests. Levene's test is not your result. It is only about the spread of the two groups.</p>
   </div>
 </div>
 <main id="main">
 <article class="narrow">
 <div class="quick"><p class="k">Quick answer</p>
-<p>Look at the <em>Sig.</em> under <strong>Levene's Test for Equality of Variances</strong>.</p>
-<ul>
-<li>Sig. is <strong>above .05</strong>: read the first row, <em>Equal variances assumed</em>.</li>
-<li>Sig. is <strong>.05 or below</strong>: read the second row, <em>Equal variances not assumed</em> (this is Welch's t-test).</li>
-</ul>
-<p>Simpler and also correct: always report the second row. Welch's test works well in both cases (Delacre et al., 2017).</p></div>
+<p><strong>Read the second row, <em>Equal variances not assumed</em>.</strong> This is Welch's t-test. It does not need equal variances, and it loses very little when the variances are equal. So it is a good default (Delacre et al., 2017).</p>
+<p>The traditional rule is different: Levene's Sig. above .05, read the first row. Levene's Sig. .05 or below, read the second row. Many textbooks and supervisors still use it. Its weak point: a non-significant Levene's test does not prove that the variances are equal, mainly in small samples. If your department asks for the traditional rule, follow it and say so.</p></div>
 
 <h2>How to read the table</h2>
-<p>The table has two parts. The left part (F and Sig.) is Levene's test. It asks one question: do the two groups have a similar spread? The right part is the t-test. It asks your real question: are the two means different?</p>
+<p>The output has two parts. The first part (F and Sig.) is Levene's test. It asks one question: do the two groups have a similar spread? The second part is the t-test. It asks your real question: are the two means different? In many SPSS versions both parts are in one table, as below. In some newer versions Levene's test is shown in a separate table.</p>
 <div class="tw"><table>
 <caption>Independent Samples Test</caption>
 <thead><tr><th></th><th>Levene F</th><th>Levene Sig.</th><th>t</th><th>df</th><th>Sig. (2-tailed)</th><th>Mean Diff.</th><th>Std. Error Diff.</th><th>95% CI Lower</th><th>95% CI Upper</th></tr></thead>
@@ -113,21 +109,22 @@
 
 <h2>Reading the example, step by step</h2>
 <ol>
-<li><strong>Levene's Sig. = .001.</strong> This is below .05, so the spreads are different (SD 3.42 and 5.89).</li>
-<li><strong>So read the second row.</strong> <em>t</em> = 2.289, <em>df</em> = 38.524, Sig. = .028.</li>
+<li><strong>Levene's Sig. = .001.</strong> This is below .05, so there is evidence that the spreads are different (SD 3.42 and 5.89).</li>
+<li><strong>Read the second row.</strong> <em>t</em> = 2.289, <em>df</em> = 38.524, Sig. = .028. Here the default (Welch) and the traditional rule agree.</li>
 <li><strong>The p value of your t-test is .028,</strong> not .001. The .001 belongs to Levene's test.</li>
 <li>The df in the second row is not a whole number. That is normal for Welch's test. Report it with two decimals.</li>
 </ol>
-<p>In this example the two groups have the same size, so <em>t</em> is the same in both rows and only the df changes. When the group sizes are different, the two rows can give very different results. That is when the choice matters most.</p>
+<p>In this example the two groups have the same size, so <em>t</em> and the standard error are the same in both rows. The df is different, and so the p value (.027 and .028) and the confidence interval are a little different too. When the group sizes are different, the two rows can give very different results. That is when the choice matters most.</p>
 
 <h2>How to write it in your thesis</h2>
 <div class="apa"><p class="k">APA sentence</p>
-<p>Levene's test showed unequal variances (<em>F</em> = 12.03, <em>p</em> = .001), so Welch's t-test was used. The exercise group had higher scores (<em>M</em> = 15.04, <em>SD</em> = 3.42) than the control group (<em>M</em> = 11.92, <em>SD</em> = 5.89), <em>t</em>(38.52) = 2.29, <em>p</em> = .028, <em>d</em> = 0.65, 95% CI of the difference [0.36, 5.88].</p></div>
+<p>Because the variances of the two groups were not assumed to be equal (Levene's test: <em>F</em>(1, 48) = 12.03, <em>p</em> = .001), Welch's t-test was used. The exercise group had higher scores (<em>M</em> = 15.04, <em>SD</em> = 3.42) than the control group (<em>M</em> = 11.92, <em>SD</em> = 5.89), <em>t</em>(38.52) = 2.29, <em>p</em> = .028, <em>d</em> = 0.65, 95% CI of the difference [0.36, 5.88].</p></div>
 
 <h2>Common mistakes</h2>
 <ul>
 <li>Reporting Levene's Sig. as the p value of the t-test. This is the most common mistake with this table.</li>
-<li>Writing "the groups are different" because Levene's test is significant. It only says the spreads are different.</li>
+<li>Writing "the groups are different" because Levene's test is significant. It is only about the spreads.</li>
+<li>Writing "the variances are equal" because Levene's test is not significant. That is not proven.</li>
 <li>Rounding the Welch df to a whole number.</li>
 <li>Using this table for paired data (before and after in the same people). That needs the paired-samples t-test.</li>
 </ul>
@@ -135,9 +132,9 @@
 
 <h2>Related help and free tools</h2>
 <div class="rel">
-<a href="/help/spss-p-value-000/"><b>SPSS shows p = .000. What do I write?</b><span>Why it is never zero, how to see the exact value, and the APA sentence.</span></a>
-<a href="/help/spss-expected-count-less-than-5/"><b>&quot;Cells have expected count less than 5&quot;</b><span>The 20% rule, when to read Fisher&#x27;s exact test, and the APA sentence.</span></a>
-<a href="/help/spss-negative-cronbach-alpha/"><b>Negative Cronbach&#x27;s alpha</b><span>The usual reason is reverse-worded items. How to find and recode them.</span></a>
+<a href="/help/spss-p-value-000/"><b>SPSS shows p = .000. What do I write?</b><span>Why .000 is only rounding, how to see more decimals, and the APA sentence.</span></a>
+<a href="/help/spss-expected-count-less-than-5/"><b>&quot;Cells have expected count less than 5&quot;</b><span>The 20% rule of thumb, when to read Fisher&#x27;s exact test, and the APA sentence.</span></a>
+<a href="/help/spss-negative-cronbach-alpha/"><b>Negative Cronbach&#x27;s alpha</b><span>A common reason is reverse-worded items. How to check them with the scoring key.</span></a>
 <a href="https://shopifea.gumroad.com/l/thesis-statistics-r-spss-templates?utm_source=website"><b>Free SPSS syntax and R scripts for 12 tests</b><span>Run one file and get the APA sentence.</span></a>
 <a href="https://shopifea.gumroad.com/l/thesis-statistics-reporting-kit?utm_source=website"><b>Free Thesis Statistics Reporting Kit</b><span>APA results templates in PDF and Word.</span></a>
 </div>

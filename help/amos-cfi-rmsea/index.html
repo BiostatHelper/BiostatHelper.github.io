@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poor model fit in AMOS (low CFI, high RMSEA): what to do</title>
-<meta name="description" content="A safe 6-step plan for poor model fit in AMOS: where to find CFI, TLI, RMSEA and SRMR, the usual cutoffs, modification indices and how to report changes.">
+<meta name="description" content="A careful 6-step plan for poor model fit in AMOS: where to find CFI, TLI, RMSEA and SRMR, the usual cutoffs, modification indices and how to report changes.">
 <link rel="canonical" href="https://biostathelper.github.io/help/amos-cfi-rmsea/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BiostatHelper">
 <meta property="og:title" content="Poor model fit in AMOS (low CFI, high RMSEA): what to do">
-<meta property="og:description" content="A safe 6-step plan for poor model fit in AMOS: where to find CFI, TLI, RMSEA and SRMR, the usual cutoffs, modification indices and how to report changes.">
+<meta property="og:description" content="A careful 6-step plan for poor model fit in AMOS: where to find CFI, TLI, RMSEA and SRMR, the usual cutoffs, modification indices and how to report changes.">
 <meta property="og:url" content="https://biostathelper.github.io/help/amos-cfi-rmsea/">
 <meta property="og:image" content="https://biostathelper.github.io/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Poor model fit in AMOS (low CFI, high RMSEA): what to do",
-  "description": "A safe 6-step plan for poor model fit in AMOS: where to find CFI, TLI, RMSEA and SRMR, the usual cutoffs, modification indices and how to report changes.",
+  "description": "A careful 6-step plan for poor model fit in AMOS: where to find CFI, TLI, RMSEA and SRMR, the usual cutoffs, modification indices and how to report changes.",
   "datePublished": "2026-12-18",
   "dateModified": "2026-12-18",
   "mainEntityOfPage": "https://biostathelper.github.io/help/amos-cfi-rmsea/",
@@ -87,36 +87,36 @@
     <p class="crumbs"><a href="/">Home</a> › <a href="/help/">SPSS &amp; AMOS help</a></p>
     <p class="pill">AMOS help</p>
     <h1>My CFI is low and my RMSEA is high in AMOS. What should I do?</h1>
-    <p class="lead">Poor fit does not mean your thesis is finished. It means one part of the model does not match the data. Find that part first, then change one thing at a time.</p>
+    <p class="lead">Poor fit does not mean your thesis is finished. It means the model and the data do not agree, in one part of the model or in its general structure. Look for the reason first, then change one thing at a time.</p>
   </div>
 </div>
 <main id="main">
 <article class="narrow">
 <div class="quick"><p class="k">Quick answer</p>
-<p>Do not start with modification indices. First check the data and the standardized loadings. Then look at the largest modification index, and add it only if you can explain it with theory (for example two items with almost the same wording on the same factor). Change one thing, run again, and report every change you made.</p></div>
+<p>Do not start with modification indices. First check the data and the standardized loadings. Then look at the modification indices together with the expected parameter change, and add a parameter only if you can explain it with theory (for example two items with almost the same wording on the same factor). Change one thing, run again, and report every change you made as a change that came from the data.</p></div>
 
 <h2>Where the numbers are in AMOS</h2>
 <p>Open <em>View &gt; Text Output &gt; Model Fit</em>. Read the row of the <strong>Default model</strong>.</p>
 <div class="tw"><table>
-<thead><tr><th>Index</th><th>AMOS table</th><th>Good</th><th>Acceptable</th></tr></thead>
+<thead><tr><th>Index</th><th>AMOS table</th><th>Values often used</th></tr></thead>
 <tbody>
-<tr><td>χ²/df</td><td>CMIN (column CMIN/DF)</td><td>below 3</td><td>below 5</td></tr>
-<tr><td>CFI</td><td>Baseline Comparisons</td><td>.95 or more</td><td>.90 or more</td></tr>
-<tr><td>TLI</td><td>Baseline Comparisons</td><td>.95 or more</td><td>.90 or more</td></tr>
-<tr><td>RMSEA</td><td>RMSEA (with LO 90 and HI 90)</td><td>.06 or less</td><td>.08 or less</td></tr>
-<tr><td>SRMR</td><td>Plugins &gt; Standardized RMR</td><td>.08 or less</td><td></td></tr>
+<tr><td>χ² and df</td><td>CMIN</td><td>report them always</td></tr>
+<tr><td>CFI</td><td>Baseline Comparisons</td><td>close to .95 or more (older rule: .90)</td></tr>
+<tr><td>TLI</td><td>Baseline Comparisons</td><td>close to .95 or more (older rule: .90)</td></tr>
+<tr><td>RMSEA</td><td>RMSEA (with LO 90 and HI 90)</td><td>close to .06 or less (up to .08: reasonable)</td></tr>
+<tr><td>SRMR</td><td>Plugins &gt; Standardized RMR</td><td>close to .08 or less</td></tr>
 </tbody></table></div>
-<p class="cap">Cutoffs from Hu and Bentler (1999) and Browne and Cudeck (1993). They are rules of thumb, not laws. Your field or journal may use other values.</p>
+<p class="cap">The values close to .95, .06 and .08 are from Hu and Bentler (1999), who advise to look at the indices together, not one by one. RMSEA up to .08 as "reasonable" is from Browne and Cudeck (1993). The .90 rule for CFI and TLI is an older convention. For χ²/df (column CMIN/DF) some authors use 3 or 5, but there is no agreed cutoff. All of these are rules of thumb, not laws. Check what your field or journal uses.</p>
 <p>SRMR is not in the Model Fit table. Open <em>Plugins &gt; Standardized RMR</em>, leave that small window open, and then run the model. The value appears in the window.</p>
 
-<h2>The 6-step plan</h2>
+<h2>A 6-step plan</h2>
 <ol>
 <li><strong>Check the data.</strong> Are reverse-worded items recoded? Is the right data file connected? Are there codes like 99 that should be missing?</li>
 <li><strong>Check the messages.</strong> If AMOS says the solution is not admissible, fix that first (<a href="/help/amos-not-positive-definite/">see this page</a>).</li>
-<li><strong>Check the standardized loadings.</strong> Tick <em>Standardized estimates</em> in <em>Analysis Properties &gt; Output</em>. Items with loadings below about .40 or .50 are weak. Think about why before you delete one.</li>
-<li><strong>Look at the modification indices.</strong> Tick <em>Modification indices</em> in the same tab. Sort by the M.I. column and look only at the biggest values. A covariance between two error terms <em>of the same factor</em> can be reasonable when the two items have very similar wording. Paths that make no sense in your theory are not reasonable, even with a big M.I.</li>
-<li><strong>Change one thing and run again.</strong> After each change all the other modification indices change too.</li>
-<li><strong>Stop early and report everything.</strong> Two or three justified changes is normal. Ten changes means the model does not fit these data.</li>
+<li><strong>Check the standardized loadings.</strong> Tick <em>Standardized estimates</em> in <em>Analysis Properties &gt; Output</em>. Items with absolute standardized loadings below about .40 or .50 may be weak (the sign does not matter: −.85 is a strong loading). Think about why before you delete one.</li>
+<li><strong>Look at the modification indices.</strong> Tick <em>Modification indices</em> in the same tab. For each large M.I. also read the column <em>Par Change</em>. It is the expected change of that parameter. A large M.I. with a tiny expected change is not interesting, mainly in big samples. Then ask if the new parameter makes sense. A covariance between two error terms <em>of the same factor</em> can be reasonable when the two items have very similar wording. Paths that make no sense in your theory are not reasonable, even with a big M.I.</li>
+<li><strong>Change one thing and run again.</strong> After a change, the other modification indices may change too.</li>
+<li><strong>Report every change and its reason.</strong> Changes chosen after looking at the data are exploratory. Where possible, test the changed model in an independent sample.</li>
 </ol>
 
 <h2>Example</h2>
@@ -128,27 +128,27 @@
 <tr class="hl"><td>With e3 ↔ e4</td><td>61.7</td><td>25</td><td>2.47</td><td>.971</td><td>.958</td><td>.068</td></tr>
 </tbody></table></div>
 <p class="cap">Invented numbers for teaching. The baseline model has χ²(36) = 1284.6.</p>
-<p>The largest modification index was the covariance between e3 and e4. Items 3 and 4 are on the same factor and both ask about sleep with nearly the same words, so the change can be explained. After adding it the χ² dropped by 56.7 with 1 degree of freedom (<em>p</em> &lt; .001).</p>
+<p>The largest modification index was the covariance between e3 and e4. Items 3 and 4 are on the same factor and both ask about sleep with nearly the same words, so the change can be explained. After adding it the χ² dropped by 56.7 with 1 degree of freedom (<em>p</em> &lt; .001). Remember that this change was chosen from the same data, so this test is exploratory. It is not a confirmation. If you can, check the changed model in a new sample (MacCallum et al., 1992).</p>
 
 <h2>How to write it in your thesis</h2>
 <div class="apa"><p class="k">Example sentence</p>
-<p>The first model did not fit well, χ²(26) = 118.4, <em>p</em> &lt; .001, CFI = .93, TLI = .90, RMSEA = .11. Modification indices suggested a covariance between the errors of items 3 and 4, which belong to the same factor and have very similar wording. After adding this covariance the fit was acceptable, χ²(25) = 61.7, <em>p</em> &lt; .001, CFI = .97, TLI = .96, RMSEA = .07.</p></div>
+<p>The first model did not fit well, χ²(26) = 118.4, <em>p</em> &lt; .001, CFI = .93, TLI = .90, RMSEA = .11. Modification indices suggested a covariance between the errors of items 3 and 4, which belong to the same factor and have very similar wording. After adding this covariance the fit improved, χ²(25) = 61.7, <em>p</em> &lt; .001, CFI = .97, TLI = .96, RMSEA = .07. This change was based on the data and should be seen as exploratory.</p></div>
 <p>Also give the 90% confidence interval of RMSEA (columns LO 90 and HI 90) and SRMR if your journal asks for them.</p>
 
 <h2>Common mistakes</h2>
 <ul>
-<li>Adding every suggestion with a high M.I. until CFI passes .90. This fits noise, and reviewers see it.</li>
+<li>Adding every suggestion with a high M.I. until CFI passes a cutoff. This can fit chance features of your sample.</li>
 <li>Adding error covariances between items of <em>different</em> factors without a strong reason.</li>
-<li>Judging a very small model by RMSEA. With few degrees of freedom RMSEA is often high even when the model is fine (Kenny et al., 2015).</li>
+<li>Judging a very small model by RMSEA alone. With few degrees of freedom RMSEA can be high even when the model is correct (Kenny et al., 2015).</li>
 <li>Not saying which changes were made after seeing the data.</li>
 </ul>
-<p class="cap">References: Hu, L., &amp; Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis. <em>Structural Equation Modeling, 6</em>(1), 1–55. Browne, M. W., &amp; Cudeck, R. (1993). Alternative ways of assessing model fit. In K. A. Bollen &amp; J. S. Long (Eds.), <em>Testing structural equation models</em> (pp. 136–162). Sage. Kenny, D. A., Kaniskan, B., &amp; McCoach, D. B. (2015). The performance of RMSEA in models with small degrees of freedom. <em>Sociological Methods &amp; Research, 44</em>(3), 486–507.</p>
+<p class="cap">References: Hu, L., &amp; Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives. <em>Structural Equation Modeling, 6</em>(1), 1–55. Browne, M. W., &amp; Cudeck, R. (1993). Alternative ways of assessing model fit. In K. A. Bollen &amp; J. S. Long (Eds.), <em>Testing structural equation models</em> (pp. 136–162). Sage. Kenny, D. A., Kaniskan, B., &amp; McCoach, D. B. (2015). The performance of RMSEA in models with small degrees of freedom. <em>Sociological Methods &amp; Research, 44</em>(3), 486–507. MacCallum, R. C., Roznowski, M., &amp; Necowitz, L. B. (1992). Model modifications in covariance structure analysis: The problem of capitalization on chance. <em>Psychological Bulletin, 111</em>(3), 490–504. Saris, W. E., Satorra, A., &amp; van der Veld, W. M. (2009). Testing structural equation models or detection of misspecifications? <em>Structural Equation Modeling, 16</em>(4), 561–582.</p>
 
 <h2>Related help and free tools</h2>
 <div class="rel">
-<a href="/help/amos-not-positive-definite/"><b>&quot;Not positive definite&quot; and &quot;solution is not admissible&quot;</b><span>Negative variances, loadings above 1 and how to deal with them honestly.</span></a>
+<a href="/help/amos-not-positive-definite/"><b>&quot;Not positive definite&quot; and &quot;solution is not admissible&quot;</b><span>Two different problems, what to check, and how to report it honestly.</span></a>
 <a href="/help/amos-missing-data-means-intercepts/"><b>Missing data: &quot;estimate means and intercepts&quot;</b><span>The one tick box that fixes it, and why modification indices disappear after.</span></a>
-<a href="/help/amos-model-probably-unidentified/"><b>&quot;The model is probably unidentified&quot;</b><span>Why AMOS asks for additional constraints, and the 5 usual causes.</span></a>
+<a href="/help/amos-model-probably-unidentified/"><b>&quot;The model is probably unidentified&quot;</b><span>Why AMOS asks for additional constraints, and 5 common causes.</span></a>
 <a href="https://github.com/BiostatHelper/statistics-cheat-sheets/blob/main/apa-results-templates.md"><b>Free APA results templates</b><span>Fill-in-the-blank sentences for 16 tests.</span></a>
 <a href="https://biostathelper.github.io/sample-size-calculator/"><b>Free sample size calculator</b><span>For kappa, ICC, diagnostic accuracy and prevalence studies.</span></a>
 </div>
